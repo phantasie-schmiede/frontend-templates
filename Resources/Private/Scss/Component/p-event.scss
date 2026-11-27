@@ -41,7 +41,7 @@
 
   .m-card__media figure {
     display: grid;
-    grid-template-rows: auto minmax(2.5rem, auto);
+    grid-template-rows: auto auto;
   }
 
   picture {

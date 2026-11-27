@@ -1,14 +1,14 @@
 .page-content {
   --page-content-space: clamp(1.5rem, 3vw, 3rem);
 
-  padding-top: var(--page-content-space);
+  padding-top: clamp(1rem, 2vw, 2rem);
 
   > .row {
     --bs-gutter-y: var(--page-content-space);
 
     padding-block: var(--page-content-space);
 
-    &:first-child {
+    &:nth-child(1 of .row) {
       padding-top: 0;
     }
 

@@ -3,11 +3,19 @@
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
     xmlns:frontendTemplates="http://typo3.org/ns/PSBits/FrontendTemplates/ViewHelpers"
     xmlns:viewHelpers="http://typo3.org/ns/PSBits/ViewHelpers/ViewHelpers">
+    <f:variable
+        name="cropVariants"
+        value="{
+            mobile: {maxWidth: 576, mediaQuery: '(width < 576px)'},
+            tablet: {maxWidth: 992, mediaQuery: '(576px <= width < 992px)'},
+            desktop: {maxWidth: 1600, mediaQuery: '(width >= 992px)'}
+        }" />
+
     <f:if condition="{data.eager_loading}">
         <templates:page.header identifier="preloadHero">
             <templates:format.reduceWhitespace>
                 <f:render
-                    arguments="{file: data.image.0}"
+                    arguments="{cropVariants: cropVariants, file: data.image.0}"
                     partial="Component/Picture/Preload" />
             </templates:format.reduceWhitespace>
         </templates:page.header>
@@ -76,9 +84,11 @@
         </f:case>
     </f:switch>
 
-    <section class="hero-block{overlayClass} text-{data.text_align}">
+    <section
+        class="hero-block hero-block--background-{data.background_variant -> f:or(alternative: 'default')}{overlayClass} text-{data.text_align}">
         <f:render
             arguments="{
+                cropVariants: cropVariants,
                 figureClass: 'hero-block__figure',
                 file: data.image.0,
                 imageClass: 'hero-block__image w-100',

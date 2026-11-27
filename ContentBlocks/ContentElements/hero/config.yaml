@@ -8,6 +8,39 @@ fields:
     enableRichtext: true
     useExistingField: true
   - identifier: image
+    # Disable inherited ratios explicitly: page TSconfig merges with this configuration.
+    cropVariants:
+      default:
+        disabled: true
+      desktop:
+        title: Desktop (3:1)
+        selectedRatio: "3:1"
+        allowedAspectRatios:
+          "3:1":
+            title: "3:1"
+            value: 3 / 1
+          "16:9":
+            disabled: true
+      mobile:
+        title: Mobile (1:1)
+        selectedRatio: "1:1"
+        allowedAspectRatios:
+          "1:1":
+            title: "1:1"
+            value: 1 / 1
+          "4:3":
+            disabled: true
+          "16:9":
+            disabled: true
+      tablet:
+        title: Tablet (16:9)
+        selectedRatio: "16:9"
+        allowedAspectRatios:
+          "4:3":
+            disabled: true
+          "16:9":
+            title: "16:9"
+            value: 16 / 9
     maxitems: 1
     minitems: 1
     useExistingField: true
@@ -30,6 +63,17 @@ fields:
   - identifier: show_overlay
     default: true
     type: Checkbox
+  - identifier: background_variant
+    default: default
+    renderType: selectSingle
+    type: Select
+    items:
+      - label: Default
+        value: default
+      - label: Primary
+        value: primary
+      - label: Secondary
+        value: secondary
   - identifier: eager_loading
     default: true
     type: Checkbox

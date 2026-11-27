@@ -11,6 +11,8 @@ declare(strict_types=1);
 
 namespace PSBits\FrontendTemplates\Enum;
 
+use Error;
+use Exception;
 use InvalidArgumentException;
 use JsonException;
 use PSBits\Foundation\Utility\LocalizationUtility;
@@ -28,7 +30,9 @@ enum AiStatus: string
 
     /**
      * @throws AspectNotFoundException
-     * @throws ContainerExceptionInterface
+      * @throws ContainerExceptionInterface
+      * @throws Error
+      * @throws Exception
      * @throws InvalidArgumentException
      * @throws JsonException
      * @throws ReflectionException

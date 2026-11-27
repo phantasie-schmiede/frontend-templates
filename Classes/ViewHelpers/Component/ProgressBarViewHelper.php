@@ -12,6 +12,7 @@ declare(strict_types=1);
 namespace PSBits\FrontendTemplates\ViewHelpers\Component;
 
 use DivisionByZeroError;
+use Error;
 use InvalidArgumentException;
 use JsonException;
 use PSBits\Foundation\Utility\ContextUtility;
@@ -19,6 +20,9 @@ use PSBits\FrontendTemplates\Data\ExtensionInformation;
 use PSBits\FrontendTemplates\Service\ViewService;
 use Psr\Container\ContainerExceptionInterface;
 use ReflectionException;
+use RuntimeException;
+use TYPO3\CMS\Core\Context\Exception\AspectNotFoundException;
+use TYPO3\CMS\Extbase\Configuration\Exception\NoServerRequestGivenException;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
 use function max;
@@ -46,11 +50,15 @@ class ProgressBarViewHelper extends AbstractViewHelper
     }
 
     /**
+     * @throws AspectNotFoundException
      * @throws ContainerExceptionInterface
      * @throws DivisionByZeroError
+     * @throws Error
      * @throws InvalidArgumentException
      * @throws JsonException
+     * @throws NoServerRequestGivenException
      * @throws ReflectionException
+     * @throws RuntimeException
      */
     public function render(): string
     {

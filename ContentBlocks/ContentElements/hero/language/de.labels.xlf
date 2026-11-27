@@ -8,6 +8,14 @@
         source-language="en"
         target-language="de">
         <body>
+            <trans-unit id="background_variant.description">
+                <source>Applies to mobile and tablet views. Ensure sufficient contrast between the background color, text and buttons.</source>
+                <target>Gilt für Mobil- und Tablet-Ansichten. Achten Sie auf ausreichenden Kontrast zwischen Hintergrundfarbe, Text und Buttons.</target>
+            </trans-unit>
+            <trans-unit id="background_variant.label">
+                <source>Text box background (mobile and tablet)</source>
+                <target>Textbox-Hintergrund (Mobil und Tablet)</target>
+            </trans-unit>
             <trans-unit id="cta_label.label">
                 <source>CTA label</source>
                 <target>CTA-Beschriftung</target>

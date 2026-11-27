@@ -11,6 +11,8 @@ declare(strict_types=1);
 
 namespace PSBits\FrontendTemplates\Service;
 
+use Error;
+use InvalidArgumentException;
 use JsonException;
 use PSBits\Foundation\Data\ExtensionInformationInterface;
 use PSBits\Foundation\Service\TypoScriptProviderService;
@@ -18,10 +20,13 @@ use PSBits\Foundation\Utility\Configuration\FilePathUtility;
 use Psr\Container\ContainerExceptionInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use ReflectionException;
+use RuntimeException;
+use TYPO3\CMS\Core\Context\Exception\AspectNotFoundException;
 use TYPO3\CMS\Core\View\ViewFactoryData;
 use TYPO3\CMS\Core\View\ViewFactoryInterface;
 use TYPO3\CMS\Core\View\ViewInterface;
 use TYPO3\CMS\Extbase\Configuration\ConfigurationManagerInterface;
+use TYPO3\CMS\Extbase\Configuration\Exception\NoServerRequestGivenException;
 
 use function str_contains;
 
@@ -34,9 +39,14 @@ readonly class ViewService
     }
 
     /**
+     * @throws AspectNotFoundException
      * @throws ContainerExceptionInterface
+     * @throws Error
+     * @throws InvalidArgumentException
      * @throws JsonException
+     * @throws NoServerRequestGivenException
      * @throws ReflectionException
+     * @throws RuntimeException
      */
     public function createStandaloneView(
         ExtensionInformationInterface $extensionInformation,
@@ -63,10 +73,15 @@ readonly class ViewService
      *     layoutRootPaths: array<int, string>,
      *     partialRootPaths: array<int, string>,
      *     templateRootPaths: array<int, string>
-     * }
-     * @throws ContainerExceptionInterface
-     * @throws JsonException
-     * @throws ReflectionException
+      * }
+      * @throws AspectNotFoundException
+      * @throws ContainerExceptionInterface
+      * @throws Error
+      * @throws InvalidArgumentException
+      * @throws JsonException
+      * @throws NoServerRequestGivenException
+      * @throws ReflectionException
+      * @throws RuntimeException
      */
     private function getViewSettings(ExtensionInformationInterface $extensionInformation): array
     {

@@ -191,6 +191,16 @@ body {
   color: var(--bs-white);
   position: relative;
 
+  @include media-breakpoint-down(lg) {
+    &--background-primary {
+      background: var(--bs-primary);
+    }
+
+    &--background-secondary {
+      background: var(--bs-secondary);
+    }
+  }
+
   &__figure {
     margin: 0;
     position: relative;
@@ -201,26 +211,35 @@ body {
   }
 
   &__image {
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 1;
     display: block;
     height: auto;
     object-fit: cover;
+
+    @include media-breakpoint-up(sm) {
+      aspect-ratio: 16 / 9;
+    }
+
+    @include media-breakpoint-up(lg) {
+      aspect-ratio: 3 / 1;
+    }
+  }
+
+  .picture-meta--overlay {
+    background: rgba(0, 0, 0, 0.7);
   }
 
   @include media-breakpoint-up(lg) {
     &--overlay {
       display: grid;
-      min-height: 32rem;
 
       .hero-block__figure {
-        inset: 0;
-        position: absolute;
+        align-self: center;
+        grid-area: 1 / 1;
 
         picture {
-          height: 100%;
-
           &::after {
-            background: rgba(0, 0, 0, 0.7);
+            background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.7) 35%, transparent 80%);
             content: "";
             inset: 0;
             pointer-events: none;
@@ -229,13 +248,18 @@ body {
         }
       }
 
-      .hero-block__image {
-        height: 100%;
+      &-end .hero-block__figure picture::after {
+        background: linear-gradient(to left, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.7) 35%, transparent 75%);
+      }
+
+      &-start .hero-block__figure picture::after {
+        background: linear-gradient(to right, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.7) 35%, transparent 75%);
       }
 
       .hero-block__content {
         align-self: center;
-        padding-block: 4rem;
+        grid-area: 1 / 1;
+        padding-block: clamp(1.5rem, 3vw, 4rem);
       }
     }
   }

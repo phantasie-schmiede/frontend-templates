@@ -11,6 +11,8 @@ declare(strict_types=1);
 
 namespace PSBits\FrontendTemplates\Utility;
 
+use Error;
+use Exception;
 use InvalidArgumentException;
 use JsonException;
 use PSBits\Foundation\Utility\LocalizationUtility;
@@ -27,7 +29,9 @@ class StringUtility
     /**
      * @param string[] $items
      * @throws AspectNotFoundException
-     * @throws ContainerExceptionInterface
+      * @throws ContainerExceptionInterface
+      * @throws Error
+      * @throws Exception
      * @throws InvalidArgumentException
      * @throws JsonException
      * @throws ReflectionException

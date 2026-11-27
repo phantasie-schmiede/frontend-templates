@@ -11,6 +11,7 @@ declare(strict_types=1);
 
 namespace PSBits\FrontendTemplates\Service;
 
+use Exception;
 use Locale;
 use PSBits\Foundation\Utility\ContextUtility;
 use Symfony\Component\Intl\Countries;
@@ -20,7 +21,8 @@ use TYPO3\CMS\Core\Context\Exception\AspectNotFoundException;
 class CountryNamesService
 {
     /**
-     * @throws AspectNotFoundException
+      * @throws AspectNotFoundException
+      * @throws Exception
      */
     public function __construct()
     {

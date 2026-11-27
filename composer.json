@@ -28,15 +28,9 @@
         "wapplersystems/ws-scss": "^13 || ^14"
     },
     "require-dev": {
-        "ergebnis/composer-normalize": "^2.56",
-        "friendsofphp/php-cs-fixer": "^3.95",
-        "helmich/typo3-typoscript-lint": "^3.3",
-        "phpstan/phpstan": "^2.2",
-        "phpunit/phpunit": "^11",
+        "psbits/crafter": "@dev",
         "psbits/qa": "@dev",
-        "roave/security-advisories": "dev-latest",
-        "saschaegerer/phpstan-typo3": "^2.1 || ^3.0",
-        "typo3/testing-framework": "^9.5"
+        "roave/security-advisories": "dev-latest"
     },
     "autoload": {
         "psr-4": {

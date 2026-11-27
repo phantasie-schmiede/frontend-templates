@@ -8,7 +8,9 @@
             It generates <link> tags with the same crop variants, sizes and widths as the visible LCP image.
         -->
     </f:comment>
-    <f:render
-        arguments="{cropVariants: cropVariants, file: file, preload: 1, sizes: sizes, widths: widths}"
-        partial="Component/Picture/Sources" />
+    <f:if condition="{file}">
+        <f:render
+            arguments="{cropVariants: cropVariants, file: file, preload: 1, sizes: sizes, widths: widths}"
+            partial="Component/Picture/Sources" />
+    </f:if>
 </html>

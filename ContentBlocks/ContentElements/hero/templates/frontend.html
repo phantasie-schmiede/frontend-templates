@@ -11,7 +11,7 @@
             desktop: {maxWidth: 1600, mediaQuery: '(width >= 992px)'}
         }" />
 
-    <f:if condition="{data.eager_loading}">
+    <f:if condition="{data.eager_loading} && {data.image.0}">
         <templates:page.header identifier="preloadHero">
             <templates:format.reduceWhitespace>
                 <f:render
@@ -40,7 +40,7 @@
             value=" hero-block__text--constrained" />
     </f:if>
 
-    <f:if condition="{data.show_overlay}">
+    <f:if condition="{data.show_overlay} && {data.image.0}">
         <f:variable
             name="overlayClass"
             value=" hero-block--overlay" />

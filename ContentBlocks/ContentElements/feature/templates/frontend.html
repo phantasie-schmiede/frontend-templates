@@ -23,9 +23,10 @@
             <f:if condition="{data.layout_variant} == 'stacked'">
                 <f:then>
                     <div class="g-4 justify-content-center row">
-                        <div class="col-12 col-lg-10">
-                            <f:render
-                                arguments="{
+                        <f:if condition="{data.image.0}">
+                            <div class="col-12 col-lg-10">
+                                <f:render
+                                    arguments="{
                                     file: data.image.0,
                                     imageClass: 'img-fluid rounded w-100',
                                     sizes: {
@@ -37,9 +38,12 @@
                                         0: 576
                                     }
                                 }"
-                                partial="Component/Picture/Responsive" />
-                        </div>
-                        <div class="col-12 col-lg-8 text-center">
+                                    partial="Component/Picture/Responsive" />
+                            </div>
+                        </f:if>
+
+                        <div
+                            class="col-12{f:if(condition: data.image.0, then: ' col-lg-8')} text-center">
                             <f:if
                                 condition="{data.header} && {data.header_layout} != 100">
                                 <viewHelpers:tag
@@ -90,9 +94,16 @@
                             </f:else>
                         </f:if>
 
-                        <div class="{imageColumnClass}">
-                            <f:render
-                                arguments="{
+                        <f:if condition="!{data.image.0}">
+                            <f:variable
+                                name="textColumnClass"
+                                value="col-12 p-lg-5 py-3" />
+                        </f:if>
+
+                        <f:if condition="{data.image.0}">
+                            <div class="{imageColumnClass}">
+                                <f:render
+                                    arguments="{
                                     file: data.image.0,
                                     imageClass: 'h-100 img-fluid object-fit-cover w-100',
                                     sizes: {
@@ -104,8 +115,9 @@
                                         0: 640
                                     }
                                 }"
-                                partial="Component/Picture/Responsive" />
-                        </div>
+                                    partial="Component/Picture/Responsive" />
+                            </div>
+                        </f:if>
 
                         <div class="{textColumnClass}">
                             <f:if

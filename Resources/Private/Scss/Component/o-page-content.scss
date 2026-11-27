@@ -22,6 +22,10 @@
 .page-content-element {
   display: flow-root;
 
+  &--text {
+    max-width: 65ch;
+  }
+
   + .page-content-element {
     margin-top: var(--page-content-space, 2rem);
   }

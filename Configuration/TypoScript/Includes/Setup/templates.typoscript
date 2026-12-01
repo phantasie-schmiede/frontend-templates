@@ -21,6 +21,27 @@ plugin.tx_frontendtemplates {
     navigation {
       footer = {$plugin.tx_frontendtemplates.settings.navigation.footer}
     }
+
+    socialMedia {
+      bluesky = {$plugin.tx_frontendtemplates.settings.socialMedia.bluesky}
+      discord = {$plugin.tx_frontendtemplates.settings.socialMedia.discord}
+      facebook = {$plugin.tx_frontendtemplates.settings.socialMedia.facebook}
+      github = {$plugin.tx_frontendtemplates.settings.socialMedia.github}
+      instagram = {$plugin.tx_frontendtemplates.settings.socialMedia.instagram}
+      linkedin = {$plugin.tx_frontendtemplates.settings.socialMedia.linkedin}
+      mastodon = {$plugin.tx_frontendtemplates.settings.socialMedia.mastodon}
+      pinterest = {$plugin.tx_frontendtemplates.settings.socialMedia.pinterest}
+      reddit = {$plugin.tx_frontendtemplates.settings.socialMedia.reddit}
+      signal = {$plugin.tx_frontendtemplates.settings.socialMedia.signal}
+      snapchat = {$plugin.tx_frontendtemplates.settings.socialMedia.snapchat}
+      telegram = {$plugin.tx_frontendtemplates.settings.socialMedia.telegram}
+      threads = {$plugin.tx_frontendtemplates.settings.socialMedia.threads}
+      tiktok = {$plugin.tx_frontendtemplates.settings.socialMedia.tiktok}
+      twitch = {$plugin.tx_frontendtemplates.settings.socialMedia.twitch}
+      whatsapp = {$plugin.tx_frontendtemplates.settings.socialMedia.whatsapp}
+      x = {$plugin.tx_frontendtemplates.settings.socialMedia.x}
+      youtube = {$plugin.tx_frontendtemplates.settings.socialMedia.youtube}
+    }
   }
 
   view {

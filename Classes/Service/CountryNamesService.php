@@ -16,13 +16,11 @@ use Locale;
 use PSBits\Foundation\Utility\ContextUtility;
 use Symfony\Component\Intl\Countries;
 use Symfony\Component\Intl\Exception\MissingResourceException;
-use TYPO3\CMS\Core\Context\Exception\AspectNotFoundException;
 
 class CountryNamesService
 {
     /**
-      * @throws AspectNotFoundException
-      * @throws Exception
+     * @throws Exception
      */
     public function __construct()
     {

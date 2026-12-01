@@ -14,6 +14,10 @@
                     partial="Navigation/Footer" />
             </f:if>
 
+            <f:render
+                arguments="{socialMedia: settings.socialMedia}"
+                partial="Navigation/SocialMedia" />
+
             <p class="text-body-secondary text-center">
                 ©
                 <f:format.date

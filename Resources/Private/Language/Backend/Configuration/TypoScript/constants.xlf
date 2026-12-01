@@ -29,11 +29,68 @@
             <trans-unit id="settings.navigation.footer">
                 <source>Parent ID of the footer menu items</source>
             </trans-unit>
+            <trans-unit id="settings.socialMedia.bluesky">
+                <source>Bluesky URL or handle</source>
+            </trans-unit>
+            <trans-unit id="settings.socialMedia.discord">
+                <source>Discord URL or invitation code</source>
+            </trans-unit>
+            <trans-unit id="settings.socialMedia.facebook">
+                <source>Facebook URL or profile ID</source>
+            </trans-unit>
+            <trans-unit id="settings.socialMedia.github">
+                <source>GitHub URL or username</source>
+            </trans-unit>
+            <trans-unit id="settings.socialMedia.instagram">
+                <source>Instagram URL or username</source>
+            </trans-unit>
+            <trans-unit id="settings.socialMedia.linkedin">
+                <source>LinkedIn URL or personal profile ID</source>
+            </trans-unit>
+            <trans-unit id="settings.socialMedia.mastodon">
+                <source>Mastodon URL or @user@instance</source>
+            </trans-unit>
+            <trans-unit id="settings.socialMedia.pinterest">
+                <source>Pinterest URL or username</source>
+            </trans-unit>
+            <trans-unit id="settings.socialMedia.reddit">
+                <source>Reddit URL or username</source>
+            </trans-unit>
+            <trans-unit id="settings.socialMedia.signal">
+                <source>Signal sharing URL (complete URL required)</source>
+            </trans-unit>
+            <trans-unit id="settings.socialMedia.snapchat">
+                <source>Snapchat URL or username</source>
+            </trans-unit>
+            <trans-unit id="settings.socialMedia.telegram">
+                <source>Telegram URL or username</source>
+            </trans-unit>
+            <trans-unit id="settings.socialMedia.threads">
+                <source>Threads URL or username</source>
+            </trans-unit>
+            <trans-unit id="settings.socialMedia.tiktok">
+                <source>TikTok URL or username</source>
+            </trans-unit>
+            <trans-unit id="settings.socialMedia.twitch">
+                <source>Twitch URL or username</source>
+            </trans-unit>
+            <trans-unit id="settings.socialMedia.whatsapp">
+                <source>WhatsApp URL or international phone number</source>
+            </trans-unit>
+            <trans-unit id="settings.socialMedia.x">
+                <source>X URL or username</source>
+            </trans-unit>
+            <trans-unit id="settings.socialMedia.youtube">
+                <source>YouTube URL, handle or channel ID (UC…)</source>
+            </trans-unit>
             <trans-unit id="subCategory.logos">
                 <source>Logos</source>
             </trans-unit>
             <trans-unit id="subCategory.navigation">
                 <source>Navigation</source>
+            </trans-unit>
+            <trans-unit id="subCategory.socialMedia">
+                <source>Social media</source>
             </trans-unit>
             <trans-unit id="subCategory.templates">
                 <source>Templates</source>

@@ -1,0 +1,60 @@
+<html
+    data-namespace-typo3-fluid="true"
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:frontendTemplates="http://typo3.org/ns/PSBits/FrontendTemplates/ViewHelpers">
+    <f:variable
+        name="platforms"
+        value="{
+            bluesky: {label: 'Bluesky'},
+            discord: {icon: 'discord', label: 'Discord'},
+            facebook: {icon: 'facebook', label: 'Facebook'},
+            github: {icon: 'github', label: 'GitHub'},
+            instagram: {icon: 'instagram', label: 'Instagram'},
+            linkedin: {icon: 'linkedin', label: 'LinkedIn'},
+            mastodon: {icon: 'mastodon', label: 'Mastodon'},
+            pinterest: {icon: 'pinterest', label: 'Pinterest'},
+            reddit: {icon: 'reddit', label: 'Reddit'},
+            signal: {icon: 'signal', label: 'Signal'},
+            snapchat: {icon: 'snapchat', label: 'Snapchat'},
+            telegram: {icon: 'telegram', label: 'Telegram'},
+            threads: {icon: 'threads', label: 'Threads'},
+            tiktok: {icon: 'tiktok', label: 'TikTok'},
+            twitch: {icon: 'twitch', label: 'Twitch'},
+            whatsapp: {icon: 'whatsapp', label: 'WhatsApp'},
+            x: {icon: 'twitter-x', label: 'X'},
+            youtube: {icon: 'youtube', label: 'YouTube'}
+        }" />
+    <f:variable name="links">
+        <f:for
+            as="platform"
+            each="{platforms}"
+            key="identifier">
+            <f:variable
+                name="profileUrl"
+                value="{frontendTemplates:uri.socialMedia(platform: identifier, profile: '{socialMedia.{identifier}}')}" />
+            <f:if condition="{profileUrl}">
+                <li class="nav-item">
+                    <f:link.external
+                        class="align-items-center d-flex gap-2 link-body-emphasis nav-link px-2"
+                        uri="{profileUrl}">
+                        <f:if condition="{platform.icon}">
+                            <span aria-hidden="true">
+                                <frontendTemplates:svgIcon
+                                    height="20"
+                                    identifier="frontend-templates-{platform.icon}"
+                                    width="20" />
+                            </span>
+                        </f:if>
+                        {platform.label}
+                    </f:link.external>
+                </li>
+            </f:if>
+        </f:for>
+    </f:variable>
+
+    <f:if condition="{links -> f:format.trim()}">
+        <ul class="justify-content-center mb-3 nav">
+            {links -> f:format.raw()}
+        </ul>
+    </f:if>
+</html>

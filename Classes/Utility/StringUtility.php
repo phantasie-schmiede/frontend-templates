@@ -13,12 +13,8 @@ namespace PSBits\FrontendTemplates\Utility;
 
 use Error;
 use Exception;
-use InvalidArgumentException;
-use JsonException;
 use PSBits\Foundation\Utility\LocalizationUtility;
 use Psr\Container\ContainerExceptionInterface;
-use ReflectionException;
-use TYPO3\CMS\Core\Context\Exception\AspectNotFoundException;
 
 use function implode;
 
@@ -28,13 +24,9 @@ class StringUtility
 
     /**
      * @param string[] $items
-     * @throws AspectNotFoundException
-      * @throws ContainerExceptionInterface
-      * @throws Error
-      * @throws Exception
-     * @throws InvalidArgumentException
-     * @throws JsonException
-     * @throws ReflectionException
+     * @throws ContainerExceptionInterface
+     * @throws Error
+     * @throws Exception
      */
     public static function createEnumeration(array $items): string
     {

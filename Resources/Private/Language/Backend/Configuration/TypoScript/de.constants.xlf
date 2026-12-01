@@ -37,6 +37,78 @@
                 <source>Parent ID of the footer menu items</source>
                 <target>PID der Footer-Menü-Elemente</target>
             </trans-unit>
+            <trans-unit id="settings.socialMedia.bluesky">
+                <source>Bluesky URL or handle</source>
+                <target>Bluesky-URL oder Handle</target>
+            </trans-unit>
+            <trans-unit id="settings.socialMedia.discord">
+                <source>Discord URL or invitation code</source>
+                <target>Discord-URL oder Einladungscode</target>
+            </trans-unit>
+            <trans-unit id="settings.socialMedia.facebook">
+                <source>Facebook URL or profile ID</source>
+                <target>Facebook-URL oder Profil-ID</target>
+            </trans-unit>
+            <trans-unit id="settings.socialMedia.github">
+                <source>GitHub URL or username</source>
+                <target>GitHub-URL oder Benutzername</target>
+            </trans-unit>
+            <trans-unit id="settings.socialMedia.instagram">
+                <source>Instagram URL or username</source>
+                <target>Instagram-URL oder Benutzername</target>
+            </trans-unit>
+            <trans-unit id="settings.socialMedia.linkedin">
+                <source>LinkedIn URL or personal profile ID</source>
+                <target>LinkedIn-URL oder persönliche Profil-ID</target>
+            </trans-unit>
+            <trans-unit id="settings.socialMedia.mastodon">
+                <source>Mastodon URL or @user@instance</source>
+                <target>Mastodon-URL oder @benutzer@instanz</target>
+            </trans-unit>
+            <trans-unit id="settings.socialMedia.pinterest">
+                <source>Pinterest URL or username</source>
+                <target>Pinterest-URL oder Benutzername</target>
+            </trans-unit>
+            <trans-unit id="settings.socialMedia.reddit">
+                <source>Reddit URL or username</source>
+                <target>Reddit-URL oder Benutzername</target>
+            </trans-unit>
+            <trans-unit id="settings.socialMedia.signal">
+                <source>Signal sharing URL (complete URL required)</source>
+                <target>Signal-Freigabe-URL (vollständige URL erforderlich)</target>
+            </trans-unit>
+            <trans-unit id="settings.socialMedia.snapchat">
+                <source>Snapchat URL or username</source>
+                <target>Snapchat-URL oder Benutzername</target>
+            </trans-unit>
+            <trans-unit id="settings.socialMedia.telegram">
+                <source>Telegram URL or username</source>
+                <target>Telegram-URL oder Benutzername</target>
+            </trans-unit>
+            <trans-unit id="settings.socialMedia.threads">
+                <source>Threads URL or username</source>
+                <target>Threads-URL oder Benutzername</target>
+            </trans-unit>
+            <trans-unit id="settings.socialMedia.tiktok">
+                <source>TikTok URL or username</source>
+                <target>TikTok-URL oder Benutzername</target>
+            </trans-unit>
+            <trans-unit id="settings.socialMedia.twitch">
+                <source>Twitch URL or username</source>
+                <target>Twitch-URL oder Benutzername</target>
+            </trans-unit>
+            <trans-unit id="settings.socialMedia.whatsapp">
+                <source>WhatsApp URL or international phone number</source>
+                <target>WhatsApp-URL oder internationale Telefonnummer</target>
+            </trans-unit>
+            <trans-unit id="settings.socialMedia.x">
+                <source>X URL or username</source>
+                <target>X-URL oder Benutzername</target>
+            </trans-unit>
+            <trans-unit id="settings.socialMedia.youtube">
+                <source>YouTube URL, handle or channel ID (UC…)</source>
+                <target>YouTube-URL, Handle oder Kanal-ID (UC…)</target>
+            </trans-unit>
             <trans-unit id="subCategory.logos">
                 <source>Logos</source>
                 <target>Logos</target>
@@ -44,6 +116,10 @@
             <trans-unit id="subCategory.navigation">
                 <source>Navigation</source>
                 <target>Navigation</target>
+            </trans-unit>
+            <trans-unit id="subCategory.socialMedia">
+                <source>Social media</source>
+                <target>Social Media</target>
             </trans-unit>
             <trans-unit id="subCategory.templates">
                 <source>Templates</source>

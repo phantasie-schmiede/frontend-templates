@@ -22,14 +22,20 @@ use PSBits\Qa\Testing\Fixtures\FrontendRequestFactory;
 use Psr\Container\ContainerExceptionInterface;
 use Psr\Container\NotFoundExceptionInterface;
 use Psr\Http\Message\ServerRequestInterface;
+use TYPO3\CMS\Core\Http\NormalizedParams;
 use TYPO3\CMS\Core\Http\ServerRequest;
+use TYPO3\CMS\Core\Site\Set\SetRegistry;
+use TYPO3\CMS\Core\Site\SiteSettingsFactory;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
+use TYPO3\CMS\Core\View\ViewFactoryData;
 use TYPO3\CMS\Core\View\ViewFactoryInterface;
 use TYPO3\CMS\Fluid\Core\Rendering\RenderingContextFactory;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
 use function method_exists;
+use function strlen;
+use function substr;
 
 /**
  * Renders the component view helpers through the real view service, view factory and templates, so the template
@@ -60,6 +66,106 @@ class ViewServiceTest extends FunctionalTestCase
         unset($GLOBALS['TYPO3_REQUEST']);
 
         parent::tearDown();
+    }
+
+    /**
+     * @throws ContainerExceptionInterface
+     * @throws NotFoundExceptionInterface
+     */
+    #[Test]
+    public function socialMediaDoesNotRenderAnEmptyList(): void
+    {
+        $output = $this->renderSocialMedia(['facebook' => '', 'instagram' => '   ']);
+
+        self::assertStringNotContainsString('<ul', $output);
+        self::assertStringNotContainsString('<a', $output);
+    }
+
+    /**
+     * @throws ContainerExceptionInterface
+     * @throws NotFoundExceptionInterface
+     */
+    #[Test]
+    public function socialMediaIsRegisteredAsEditableSiteSettings(): void
+    {
+        $set = GeneralUtility::makeInstance(SetRegistry::class)->getSet('psbits/frontend-templates');
+
+        self::assertNotNull($set);
+        self::assertCount(18, $set->settingsDefinitions);
+
+        foreach ($set->settingsDefinitions as $definition) {
+            self::assertSame('frontendTemplates.socialMedia', $definition->category);
+            self::assertSame('', $definition->default);
+            self::assertFalse($definition->readonly);
+            self::assertSame('string', $definition->type);
+            self::assertStringStartsWith('plugin.tx_frontendtemplates.settings.socialMedia.', $definition->key);
+            self::assertSame(
+                'LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.socialMedia.'
+                . substr($definition->key, strlen('plugin.tx_frontendtemplates.settings.socialMedia.')),
+                $definition->label
+            );
+        }
+    }
+
+    /**
+     * @throws ContainerExceptionInterface
+     * @throws NotFoundExceptionInterface
+     */
+    #[Test]
+    public function socialMediaOnlyRendersConfiguredProfiles(): void
+    {
+        $output = $this->renderSocialMedia([
+            'bluesky'   => 'https://bsky.app/profile/example.org',
+            'facebook'  => ' https://www.facebook.com/example ',
+            'instagram' => '',
+            'x'         => 'https://x.com/example',
+        ]);
+
+        self::assertStringContainsString('<ul', $output);
+        self::assertStringContainsString('href="https://bsky.app/profile/example.org"', $output);
+        self::assertStringContainsString('Bluesky', $output);
+        self::assertStringContainsString('href="https://www.facebook.com/example"', $output);
+        self::assertStringContainsString('bi-facebook', $output);
+        self::assertStringContainsString('href="https://x.com/example"', $output);
+        self::assertStringContainsString('bi-twitter-x', $output);
+        self::assertStringNotContainsString('Instagram', $output);
+        self::assertStringContainsString('aria-hidden="true"', $output);
+    }
+
+    /**
+     * @throws ContainerExceptionInterface
+     * @throws NotFoundExceptionInterface
+     */
+    #[Test]
+    public function socialMediaRendersProfileIdsAsCompleteUrls(): void
+    {
+        $output = $this->renderSocialMedia([
+            'instagram' => '@example',
+            'mastodon'  => '@example@church.social',
+            'signal'    => 'example.123',
+            'youtube'   => 'UC123456',
+        ]);
+
+        self::assertStringContainsString('href="https://www.instagram.com/example"', $output);
+        self::assertStringContainsString('href="https://church.social/@example"', $output);
+        self::assertStringContainsString('href="https://www.youtube.com/channel/UC123456"', $output);
+        self::assertStringNotContainsString('Signal', $output);
+    }
+
+    /**
+     * @throws ContainerExceptionInterface
+     * @throws NotFoundExceptionInterface
+     */
+    #[Test]
+    public function socialMediaSiteSettingsPreserveConfiguredValues(): void
+    {
+        $settings = GeneralUtility::makeInstance(SiteSettingsFactory::class)->composeSettings(
+            ['plugin.tx_frontendtemplates.settings.socialMedia.instagram' => '@example'],
+            ['psbits/frontend-templates']
+        );
+
+        self::assertSame('@example', $settings->get('plugin.tx_frontendtemplates.settings.socialMedia.instagram'));
+        self::assertSame('', $settings->get('plugin.tx_frontendtemplates.settings.socialMedia.facebook'));
     }
 
     /**
@@ -151,6 +257,29 @@ class ViewServiceTest extends FunctionalTestCase
             GeneralUtility::makeInstance(TypoScriptProviderService::class),
             GeneralUtility::makeInstance(ViewFactoryInterface::class),
         );
+    }
+
+    /**
+     * @param array<string, string> $socialMedia
+     * @throws ContainerExceptionInterface
+     * @throws NotFoundExceptionInterface
+     */
+    private function renderSocialMedia(array $socialMedia): string
+    {
+        $request = $this->request->withAttribute(
+            'normalizedParams',
+            NormalizedParams::createFromRequest($this->request)
+        );
+        $GLOBALS['TYPO3_REQUEST'] = $request;
+        $view                     = GeneralUtility::makeInstance(ViewFactoryInterface::class)->create(new ViewFactoryData(
+            templatePathAndFilename: GeneralUtility::getFileAbsFileName(
+                'EXT:frontend_templates/Resources/Private/Partials/Page/Navigation/SocialMedia.html'
+            ),
+            request: $request,
+        ));
+        $view->assign('socialMedia', $socialMedia);
+
+        return $view->render();
     }
 
     /**

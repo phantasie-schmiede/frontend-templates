@@ -1,0 +1,113 @@
+categories:
+  frontendTemplates.socialMedia:
+    label: 'LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:subCategory.socialMedia'
+
+settings:
+  plugin.tx_frontendtemplates.settings.socialMedia.bluesky:
+    category: frontendTemplates.socialMedia
+    default: ''
+    label:
+      'LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.socialMedia.bluesky'
+    type: string
+  plugin.tx_frontendtemplates.settings.socialMedia.discord:
+    category: frontendTemplates.socialMedia
+    default: ''
+    label:
+      'LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.socialMedia.discord'
+    type: string
+  plugin.tx_frontendtemplates.settings.socialMedia.facebook:
+    category: frontendTemplates.socialMedia
+    default: ''
+    label:
+      'LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.socialMedia.facebook'
+    type: string
+  plugin.tx_frontendtemplates.settings.socialMedia.github:
+    category: frontendTemplates.socialMedia
+    default: ''
+    label:
+      'LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.socialMedia.github'
+    type: string
+  plugin.tx_frontendtemplates.settings.socialMedia.instagram:
+    category: frontendTemplates.socialMedia
+    default: ''
+    label:
+      'LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.socialMedia.instagram'
+    type: string
+  plugin.tx_frontendtemplates.settings.socialMedia.linkedin:
+    category: frontendTemplates.socialMedia
+    default: ''
+    label:
+      'LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.socialMedia.linkedin'
+    type: string
+  plugin.tx_frontendtemplates.settings.socialMedia.mastodon:
+    category: frontendTemplates.socialMedia
+    default: ''
+    label:
+      'LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.socialMedia.mastodon'
+    type: string
+  plugin.tx_frontendtemplates.settings.socialMedia.pinterest:
+    category: frontendTemplates.socialMedia
+    default: ''
+    label:
+      'LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.socialMedia.pinterest'
+    type: string
+  plugin.tx_frontendtemplates.settings.socialMedia.reddit:
+    category: frontendTemplates.socialMedia
+    default: ''
+    label:
+      'LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.socialMedia.reddit'
+    type: string
+  plugin.tx_frontendtemplates.settings.socialMedia.signal:
+    category: frontendTemplates.socialMedia
+    default: ''
+    label:
+      'LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.socialMedia.signal'
+    type: string
+  plugin.tx_frontendtemplates.settings.socialMedia.snapchat:
+    category: frontendTemplates.socialMedia
+    default: ''
+    label:
+      'LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.socialMedia.snapchat'
+    type: string
+  plugin.tx_frontendtemplates.settings.socialMedia.telegram:
+    category: frontendTemplates.socialMedia
+    default: ''
+    label:
+      'LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.socialMedia.telegram'
+    type: string
+  plugin.tx_frontendtemplates.settings.socialMedia.threads:
+    category: frontendTemplates.socialMedia
+    default: ''
+    label:
+      'LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.socialMedia.threads'
+    type: string
+  plugin.tx_frontendtemplates.settings.socialMedia.tiktok:
+    category: frontendTemplates.socialMedia
+    default: ''
+    label:
+      'LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.socialMedia.tiktok'
+    type: string
+  plugin.tx_frontendtemplates.settings.socialMedia.twitch:
+    category: frontendTemplates.socialMedia
+    default: ''
+    label:
+      'LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.socialMedia.twitch'
+    type: string
+  plugin.tx_frontendtemplates.settings.socialMedia.whatsapp:
+    category: frontendTemplates.socialMedia
+    default: ''
+    label:
+      'LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.socialMedia.whatsapp'
+    type: string
+  plugin.tx_frontendtemplates.settings.socialMedia.x:
+    category: frontendTemplates.socialMedia
+    default: ''
+    label:
+      'LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.socialMedia.x'
+    type: string
+  plugin.tx_frontendtemplates.settings.socialMedia.youtube:
+    category: frontendTemplates.socialMedia
+    default: ''
+    label:
+      'LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.socialMedia.youtube'
+    type: string

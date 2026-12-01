@@ -95,6 +95,50 @@ Settings are configured in the TypoScript constants module under `plugin.tx_fron
 | `logos.default.showWebsiteTitle` | bool   | Show the website title alongside the logo.     |
 | `logos.favicon`                  | string | Favicon image reference.                       |
 | `navigation.footer`              | int    | Page ID for the footer navigation.             |
+| `socialMedia.*`                  | string | Social media profile URLs or IDs displayed in the footer when set. |
+
+Supported social media keys: `bluesky`, `discord`, `facebook`, `github`, `instagram`,
+`linkedin`, `mastodon`, `pinterest`, `reddit`, `signal`, `snapchat`, `telegram`,
+`threads`, `tiktok`, `twitch`, `whatsapp`, `x`, and `youtube`.
+For sites using the `psbits/frontend-templates` site set (directly or as a dependency),
+configure the profiles under **Site Management → Settings → Social media**.
+The fields accept complete HTTP(S) URLs or profile IDs. If the new fields are not
+visible after updating the extension, flush the TYPO3 caches and reload the module.
+
+For sites using classic TypoScript templates instead of site sets, use the **Social media**
+category of the TypoScript constants module, for example:
+
+```typoscript
+plugin.tx_frontendtemplates.settings.socialMedia {
+  facebook = https://www.facebook.com/example
+  instagram = @example
+}
+```
+
+Complete URLs are preserved. Profile IDs are expanded to the platform's profile URL;
+an optional leading `@` is accepted for usernames.
+
+| Platform | Profile ID format / destination |
+|----------|---------------------------------|
+| Bluesky | Full handle, e.g. `example.bsky.social` → `https://bsky.app/profile/example.bsky.social` |
+| Discord | Invitation code → `https://discord.gg/code`; use a complete URL for user profiles. |
+| Facebook, GitHub, Instagram, Pinterest, Twitch, X | Username → profile on the respective platform. |
+| LinkedIn | Personal profile ID → `https://www.linkedin.com/in/id`; use a complete URL for company pages. |
+| Mastodon | `@user@instance.example` → `https://instance.example/@user`; the instance is required. |
+| Reddit | Username → `https://www.reddit.com/user/name` |
+| Signal | Complete sharing URL required; a username alone cannot be expanded reliably. |
+| Snapchat | Username → `https://www.snapchat.com/add/name` |
+| Telegram | Username → `https://t.me/name` |
+| Threads, TikTok | Username → the platform's `/@name` profile URL. |
+| WhatsApp | International phone number with country code, e.g. `+49 123 456789` → `https://wa.me/49123456789`; use complete URLs for channels. |
+| YouTube | Handle (with or without `@`) → `https://www.youtube.com/@name`; channel IDs starting with `UC` → `https://www.youtube.com/channel/UC…`. |
+
+Incomplete Mastodon addresses and Signal usernames are not rendered. Use complete URLs
+for alternative link types such as groups, company pages, or channels.
+
+Only configured profiles are rendered, with platform names and available icons.
+If no profiles are configured, no social media list is rendered. These are plain links;
+no third-party widgets or tracking scripts are loaded.
 
 The site set also provides crop variant configuration for `desktop`, `tablet`, and `mobile` (via `Configuration/Sets/Template/page.tsconfig`).
 

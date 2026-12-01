@@ -1,5 +1,6 @@
 # customsubcategory=logos=LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:subCategory.logos
 # customsubcategory=navigation=LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:subCategory.navigation
+# customsubcategory=socialMedia=LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:subCategory.socialMedia
 # customsubcategory=templates=LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:subCategory.templates
 
 plugin.tx_frontendtemplates {
@@ -29,6 +30,45 @@ plugin.tx_frontendtemplates {
     navigation {
       # cat=plugin.tx_frontendtemplates/navigation; type=int+; label=LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.navigation.footer
       footer =
+    }
+
+    socialMedia {
+      # cat=plugin.tx_frontendtemplates/socialMedia; type=string; label=LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.socialMedia.bluesky
+      bluesky =
+      # cat=plugin.tx_frontendtemplates/socialMedia; type=string; label=LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.socialMedia.discord
+      discord =
+      # cat=plugin.tx_frontendtemplates/socialMedia; type=string; label=LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.socialMedia.facebook
+      facebook =
+      # cat=plugin.tx_frontendtemplates/socialMedia; type=string; label=LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.socialMedia.github
+      github =
+      # cat=plugin.tx_frontendtemplates/socialMedia; type=string; label=LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.socialMedia.instagram
+      instagram =
+      # cat=plugin.tx_frontendtemplates/socialMedia; type=string; label=LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.socialMedia.linkedin
+      linkedin =
+      # cat=plugin.tx_frontendtemplates/socialMedia; type=string; label=LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.socialMedia.mastodon
+      mastodon =
+      # cat=plugin.tx_frontendtemplates/socialMedia; type=string; label=LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.socialMedia.pinterest
+      pinterest =
+      # cat=plugin.tx_frontendtemplates/socialMedia; type=string; label=LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.socialMedia.reddit
+      reddit =
+      # cat=plugin.tx_frontendtemplates/socialMedia; type=string; label=LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.socialMedia.signal
+      signal =
+      # cat=plugin.tx_frontendtemplates/socialMedia; type=string; label=LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.socialMedia.snapchat
+      snapchat =
+      # cat=plugin.tx_frontendtemplates/socialMedia; type=string; label=LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.socialMedia.telegram
+      telegram =
+      # cat=plugin.tx_frontendtemplates/socialMedia; type=string; label=LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.socialMedia.threads
+      threads =
+      # cat=plugin.tx_frontendtemplates/socialMedia; type=string; label=LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.socialMedia.tiktok
+      tiktok =
+      # cat=plugin.tx_frontendtemplates/socialMedia; type=string; label=LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.socialMedia.twitch
+      twitch =
+      # cat=plugin.tx_frontendtemplates/socialMedia; type=string; label=LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.socialMedia.whatsapp
+      whatsapp =
+      # cat=plugin.tx_frontendtemplates/socialMedia; type=string; label=LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.socialMedia.x
+      x =
+      # cat=plugin.tx_frontendtemplates/socialMedia; type=string; label=LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.socialMedia.youtube
+      youtube =
     }
   }
 

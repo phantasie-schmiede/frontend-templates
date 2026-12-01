@@ -13,12 +13,8 @@ namespace PSBits\FrontendTemplates\Enum;
 
 use Error;
 use Exception;
-use InvalidArgumentException;
-use JsonException;
 use PSBits\Foundation\Utility\LocalizationUtility;
 use Psr\Container\ContainerExceptionInterface;
-use ReflectionException;
-use TYPO3\CMS\Core\Context\Exception\AspectNotFoundException;
 
 enum AiStatus: string
 {
@@ -29,13 +25,9 @@ enum AiStatus: string
     public const string FRONTEND_LL = 'LLL:EXT:frontend_templates/Resources/Private/Language/Frontend/Enum/aiStatus.xlf:';
 
     /**
-     * @throws AspectNotFoundException
-      * @throws ContainerExceptionInterface
-      * @throws Error
-      * @throws Exception
-     * @throws InvalidArgumentException
-     * @throws JsonException
-     * @throws ReflectionException
+     * @throws ContainerExceptionInterface
+     * @throws Error
+     * @throws Exception
      */
     public function getLabel(): string
     {

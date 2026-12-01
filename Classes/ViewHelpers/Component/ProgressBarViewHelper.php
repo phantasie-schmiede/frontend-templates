@@ -56,7 +56,7 @@ class ProgressBarViewHelper extends AbstractViewHelper
      * @throws Error
      * @throws InvalidArgumentException
      * @throws JsonException
-     * @throws NoServerRequestGivenException
+     * @throws NoServerRequestGivenException // t3:14
      * @throws ReflectionException
      * @throws RuntimeException
      */

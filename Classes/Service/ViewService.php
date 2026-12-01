@@ -44,7 +44,7 @@ readonly class ViewService
      * @throws Error
      * @throws InvalidArgumentException
      * @throws JsonException
-     * @throws NoServerRequestGivenException
+     * @throws NoServerRequestGivenException // t3:14
      * @throws ReflectionException
      * @throws RuntimeException
      */
@@ -74,14 +74,13 @@ readonly class ViewService
      *     partialRootPaths: array<int, string>,
      *     templateRootPaths: array<int, string>
       * }
-      * @throws AspectNotFoundException
-      * @throws ContainerExceptionInterface
-      * @throws Error
-      * @throws InvalidArgumentException
-      * @throws JsonException
-      * @throws NoServerRequestGivenException
-      * @throws ReflectionException
-      * @throws RuntimeException
+     * @throws ContainerExceptionInterface
+     * @throws Error
+     * @throws InvalidArgumentException
+     * @throws JsonException
+     * @throws NoServerRequestGivenException // t3:14
+     * @throws ReflectionException
+     * @throws RuntimeException
      */
     private function getViewSettings(ExtensionInformationInterface $extensionInformation): array
     {

@@ -273,7 +273,12 @@ body {
     z-index: 1;
   }
 
+  .display-5 {
+    font-weight: 600;
+  }
+
   &__lead {
+    font-weight: 400;
     max-width: 34ch;
   }
 

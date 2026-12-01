@@ -29,7 +29,7 @@
     },
     "require-dev": {
         "psbits/crafter": "@dev",
-        "psbits/qa": "@dev",
+        "psbits/qa": "dev-main",
         "roave/security-advisories": "dev-latest"
     },
     "autoload": {

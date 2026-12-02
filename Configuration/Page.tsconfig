@@ -1,3 +1,22 @@
 @import 'EXT:frontend_templates/Configuration/TSconfig/Page/Includes/BackendLayouts/*.tsconfig'
 
-RTE.config.tt_content.bodytext.types.psbits_footerblock.preset = minimal
+RTE.config.tt_content.bodytext.types.psbits_footerblock.preset = footer
+
+RTE.default.allowedTypes = page,url,file,folder,telephone,email,psbitsClipboard,psbitsPayment
+RTE.default.buttons.link.properties.class.allowedClasses = btn btn-primary,btn btn-secondary
+
+TCEMAIN.linkHandler {
+  psbitsPayment {
+    handler = PSBits\FrontendTemplates\Backend\LinkHandler\PaymentLinkHandler
+    label = LLL:EXT:frontend_templates/Resources/Private/Language/Backend/LinkBrowser/payment.xlf:payment
+    displayAfter = telephone
+    scanBefore = url
+  }
+
+  psbitsClipboard {
+    handler = PSBits\FrontendTemplates\Backend\LinkHandler\ClipboardLinkHandler
+    label = LLL:EXT:frontend_templates/Resources/Private/Language/Backend/LinkBrowser/clipboard.xlf:clipboard
+    displayAfter = psbitsPayment
+    scanBefore = url
+  }
+}

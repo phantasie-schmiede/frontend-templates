@@ -20,7 +20,7 @@ page.10.dataProcessing {
     pidInList = {$plugin.tx_frontendtemplates.settings.footer.contentPid}
     pidInList.intval = 1
     table < lib.contentBlockDataProcessing.table
-    where = 200 = colPos AND 'psbits_footerblock' = CType
+    where = 200 = {#colPos} AND 'psbits_footerblock' = {#CType}
     where.postUserFunc < lib.contentBlockDataProcessing.wherePostUserFunc
   }
 
@@ -29,7 +29,7 @@ page.10.dataProcessing {
     as = stageContent
     orderBy = sorting
     table < lib.contentBlockDataProcessing.table
-    where = colPos = 100
+    where = {#colPos} = 100
     where.postUserFunc < lib.contentBlockDataProcessing.wherePostUserFunc
   }
 
@@ -38,7 +38,7 @@ page.10.dataProcessing {
     as = content1
     orderBy = sorting
     table < lib.contentBlockDataProcessing.table
-    where = colPos = 0
+    where = {#colPos} = 0
     where.postUserFunc < lib.contentBlockDataProcessing.wherePostUserFunc
   }
 
@@ -47,7 +47,7 @@ page.10.dataProcessing {
     as = content2
     orderBy = sorting
     table < lib.contentBlockDataProcessing.table
-    where = colPos = 1
+    where = {#colPos} = 1
     where.postUserFunc < lib.contentBlockDataProcessing.wherePostUserFunc
   }
 
@@ -56,7 +56,7 @@ page.10.dataProcessing {
     as = content3
     orderBy = sorting
     table < lib.contentBlockDataProcessing.table
-    where = colPos = 2
+    where = {#colPos} = 2
     where.postUserFunc < lib.contentBlockDataProcessing.wherePostUserFunc
   }
 
@@ -65,7 +65,7 @@ page.10.dataProcessing {
     as = content4
     orderBy = sorting
     table < lib.contentBlockDataProcessing.table
-    where = colPos = 3
+    where = {#colPos} = 3
     where.postUserFunc < lib.contentBlockDataProcessing.wherePostUserFunc
   }
 
@@ -74,7 +74,7 @@ page.10.dataProcessing {
     as = content5
     orderBy = sorting
     table < lib.contentBlockDataProcessing.table
-    where = colPos = 4
+    where = {#colPos} = 4
     where.postUserFunc < lib.contentBlockDataProcessing.wherePostUserFunc
   }
 }

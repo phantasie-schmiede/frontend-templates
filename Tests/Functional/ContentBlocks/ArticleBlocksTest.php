@@ -179,7 +179,7 @@ final class ArticleBlocksTest extends FunctionalTestCase
         $processor     = $this->get(DatabaseQueryProcessor::class);
         $configuration = [
             'as'    => 'footerContent', 'orderBy' => 'sorting', 'pidInList' => '2',
-            'table' => 'tt_content', 'where' => "colPos = 200 AND CType = 'psbits_footerblock'",
+            'table' => 'tt_content', 'where' => "{#colPos} = 200 AND {#CType} = 'psbits_footerblock'",
         ];
 
         $context->setAspect('language', new LanguageAspect());

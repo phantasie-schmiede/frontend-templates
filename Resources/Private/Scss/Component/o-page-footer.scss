@@ -63,6 +63,7 @@
 
     a {
       text-decoration: underline;
+      text-decoration-color: var(--page-footer-color) !important;
       text-underline-offset: 0.2em;
 
       &:hover {

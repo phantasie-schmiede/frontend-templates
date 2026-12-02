@@ -1,0 +1,66 @@
+<html
+    data-namespace-typo3-fluid="true"
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers">
+    <div
+        aria-label="{f:translate(key: 'LLL:EXT:frontend_templates/Resources/Private/Language/Frontend/Link/payment.xlf:payment')}"
+        class="fade modal"
+        tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="fs-5 modal-title">
+                        <f:translate
+                            key="LLL:EXT:frontend_templates/Resources/Private/Language/Frontend/Link/payment.xlf:payment" />
+                    </h2>
+                    <button
+                        aria-label="{f:translate(key: 'LLL:EXT:frontend_templates/Resources/Private/Language/Frontend/Link/payment.xlf:close')}"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        type="button"></button>
+                </div>
+                <div class="modal-body">
+                    <p>
+                        <f:translate
+                            key="LLL:EXT:frontend_templates/Resources/Private/Language/Frontend/Link/payment.xlf:scan" />
+                    </p>
+                    <img
+                        alt="{f:translate(key: 'LLL:EXT:frontend_templates/Resources/Private/Language/Frontend/Link/payment.xlf:qrCode')}"
+                        class="d-block img-fluid mb-3 mx-auto"
+                        height="320"
+                        src="{qrCode}"
+                        width="320" />
+                    <dl>
+                        <f:for
+                            as="value"
+                            each="{payment}"
+                            key="field">
+                            <f:if condition="{value} != ''">
+                                <dt>
+                                    <f:translate
+                                        key="LLL:EXT:frontend_templates/Resources/Private/Language/Frontend/Link/payment.xlf:{field}" />
+                                </dt>
+                                <dd class="mb-3 text-break">
+                                    <span class="user-select-all">{value}</span>
+
+                                    <f:if condition="{field} == 'amount'">
+                                        EUR
+                                    </f:if>
+
+                                    <button
+                                        aria-label="{f:translate(key: 'LLL:EXT:frontend_templates/Resources/Private/Language/Frontend/Link/payment.xlf:copyField', arguments: {0: '{f:translate(key: \'LLL:EXT:frontend_templates/Resources/Private/Language/Frontend/Link/payment.xlf:{field}\')}'})}"
+                                        class="btn btn-outline-secondary btn-sm ms-2"
+                                        data-psbits-copy-feedback="{feedback}"
+                                        data-psbits-copy-text="{value}"
+                                        type="button">
+                                        <f:translate
+                                            key="LLL:EXT:frontend_templates/Resources/Private/Language/Frontend/Link/payment.xlf:copy" />
+                                    </button>
+                                </dd>
+                            </f:if>
+                        </f:for>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </div>
+</html>

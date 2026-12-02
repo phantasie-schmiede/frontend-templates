@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+    <file
+        datatype="plaintext"
+        original="messages"
+        product-name="frontend_templates"
+        source-language="en"
+        target-language="de">
+        <body>
+            <trans-unit id="clipboard">
+                <source>Copy to clipboard</source>
+                <target>In die Zwischenablage kopieren</target>
+            </trans-unit>
+            <trans-unit id="text">
+                <source>Text to copy:</source>
+                <target>Zu kopierender Text:</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

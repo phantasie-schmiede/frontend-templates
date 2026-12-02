@@ -1,0 +1,106 @@
+<html
+    data-namespace-typo3-fluid="true"
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers">
+    <f:layout name="LinkBrowser" />
+    <f:section name="Content">
+        <form
+            class="form"
+            data-psbits-link-type="{identifier}"
+            id="psbits-payment-link-form">
+            <div class="mb-3">
+                <label
+                    class="form-label"
+                    for="psbits-recipient">
+                    <f:translate
+                        key="LLL:EXT:frontend_templates/Resources/Private/Language/Backend/LinkBrowser/payment.xlf:recipient" />
+                </label>
+                <input
+                    class="form-control"
+                    id="psbits-recipient"
+                    maxlength="70"
+                    name="recipient"
+                    required
+                    type="text"
+                    value="{values.recipient}" />
+            </div>
+            <div class="mb-3">
+                <label
+                    class="form-label"
+                    for="psbits-iban">
+                    <f:translate
+                        key="LLL:EXT:frontend_templates/Resources/Private/Language/Backend/LinkBrowser/payment.xlf:iban" />
+                </label>
+                <input
+                    class="form-control"
+                    id="psbits-iban"
+                    name="iban"
+                    required
+                    type="text"
+                    value="{values.iban}" />
+            </div>
+            <div class="mb-3">
+                <label
+                    class="form-label"
+                    for="psbits-bic">
+                    <f:translate
+                        key="LLL:EXT:frontend_templates/Resources/Private/Language/Backend/LinkBrowser/payment.xlf:bic" />
+                </label>
+                <input
+                    class="form-control"
+                    id="psbits-bic"
+                    name="bic"
+                    type="text"
+                    value="{values.bic}" />
+            </div>
+            <div class="mb-3">
+                <label
+                    class="form-label"
+                    for="psbits-amount">
+                    <f:translate
+                        key="LLL:EXT:frontend_templates/Resources/Private/Language/Backend/LinkBrowser/payment.xlf:amount" />
+                </label>
+                <input
+                    class="form-control"
+                    id="psbits-amount"
+                    inputmode="decimal"
+                    name="amount"
+                    type="text"
+                    value="{values.amount}" />
+            </div>
+            <div class="mb-3">
+                <label
+                    class="form-label"
+                    for="psbits-reference">
+                    <f:translate
+                        key="LLL:EXT:frontend_templates/Resources/Private/Language/Backend/LinkBrowser/payment.xlf:reference" />
+                </label>
+                <input
+                    class="form-control"
+                    id="psbits-reference"
+                    maxlength="140"
+                    name="reference"
+                    type="text"
+                    value="{values.reference}" />
+            </div>
+
+            <f:for
+                as="error"
+                each="{0: 'invalidAmount', 1: 'invalidBic', 2: 'invalidCharacters', 3: 'invalidIban', 4: 'invalidPayload', 5: 'invalidRecipient', 6: 'invalidReference'}">
+                <p
+                    data-psbits-payment-error="{error}"
+                    hidden
+                    role="alert">
+                    <f:translate
+                        key="LLL:EXT:frontend_templates/Resources/Private/Language/Backend/LinkBrowser/payment.xlf:{error}" />
+                </p>
+            </f:for>
+
+            <button
+                class="btn btn-primary"
+                type="submit">
+                <f:translate
+                    key="LLL:EXT:backend/Resources/Private/Language/locallang_browse_links.xlf:setLink" />
+            </button>
+        </form>
+    </f:section>
+</html>

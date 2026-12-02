@@ -1,0 +1,30 @@
+<html
+    data-namespace-typo3-fluid="true"
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers">
+    <span
+        aria-atomic="true"
+        aria-live="polite"
+        class="ms-2 small"
+        data-psbits-copy-status=""
+        role="status">
+        <span
+            data-psbits-copy-success=""
+            hidden>
+            <span aria-hidden="true">✓</span>
+            <f:translate
+                key="LLL:EXT:frontend_templates/Resources/Private/Language/Frontend/Link/clipboard.xlf:copied" />
+        </span>
+        <span
+            data-psbits-copy-error=""
+            hidden>
+            <f:translate
+                key="LLL:EXT:frontend_templates/Resources/Private/Language/Frontend/Link/clipboard.xlf:copyError" />
+            <textarea
+                aria-label="{f:translate(key: 'LLL:EXT:frontend_templates/Resources/Private/Language/Frontend/Link/clipboard.xlf:manualCopy')}"
+                class="form-control mt-2"
+                data-psbits-copy-manual=""
+                readonly
+                rows="2"></textarea>
+        </span>
+    </span>
+</html>

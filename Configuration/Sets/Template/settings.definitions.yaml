@@ -23,10 +23,13 @@ settings:
   plugin.tx_frontendtemplates.settings.footer.variant:
     category: frontendTemplates.footer
     default: transparent
+    # TYPO3 v13.4 does not localize enum labels in site settings; LLL references
+    # are resolved only from v14.2 on. Localized texts live in the variant.* keys
+    # of Resources/Private/Language/Backend/Configuration/TypoScript/footer.xlf.
     enum:
-      transparent: 'LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/footer.xlf:variant.transparent'
-      primary: 'LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/footer.xlf:variant.primary'
-      secondary: 'LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/footer.xlf:variant.secondary'
+      transparent: 'Transparent'
+      primary: 'Primary theme color'
+      secondary: 'Secondary theme color'
     label: 'LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/footer.xlf:variant'
     type: string
   plugin.tx_frontendtemplates.settings.navigation.footer:

@@ -12,7 +12,7 @@ mod.web_layout.BackendLayouts.footerContent {
   title = LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/footer.xlf:contentLayout
 }
 
-['pagets__footerContent' == page["backend_layout"]]
+['pagets__footerContent' == traverse(page, "backend_layout")]
 TCEFORM.tt_content.CType.keepItems = psbits_footerblock
 
 mod.wizards.newContentElement.wizardItems {

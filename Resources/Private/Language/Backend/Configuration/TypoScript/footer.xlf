@@ -29,12 +29,15 @@
             </trans-unit>
             <trans-unit id="variant.primary">
                 <source>Primary theme color</source>
+                <note>Localized option label for the footer.variant enum in Configuration/Sets/Template/settings.definitions.yaml; LLL references in enum maps are only resolved from TYPO3 v14.2 on, until then the literal source text is used there.</note>
             </trans-unit>
             <trans-unit id="variant.secondary">
                 <source>Secondary theme color</source>
+                <note>Localized option label for the footer.variant enum in Configuration/Sets/Template/settings.definitions.yaml; LLL references in enum maps are only resolved from TYPO3 v14.2 on, until then the literal source text is used there.</note>
             </trans-unit>
             <trans-unit id="variant.transparent">
                 <source>Transparent</source>
+                <note>Localized option label for the footer.variant enum in Configuration/Sets/Template/settings.definitions.yaml; LLL references in enum maps are only resolved from TYPO3 v14.2 on, until then the literal source text is used there.</note>
             </trans-unit>
         </body>
     </file>

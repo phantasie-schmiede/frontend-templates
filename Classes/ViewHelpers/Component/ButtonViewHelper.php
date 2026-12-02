@@ -20,7 +20,6 @@ use PSBits\FrontendTemplates\Service\ViewService;
 use Psr\Container\ContainerExceptionInterface;
 use ReflectionException;
 use RuntimeException;
-use TYPO3\CMS\Core\Context\Exception\AspectNotFoundException;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Configuration\Exception\NoServerRequestGivenException;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
@@ -74,7 +73,6 @@ class ButtonViewHelper extends AbstractViewHelper
     }
 
     /**
-     * @throws AspectNotFoundException
      * @throws ContainerExceptionInterface
      * @throws Error
      * @throws InvalidArgumentException

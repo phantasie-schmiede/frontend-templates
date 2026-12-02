@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+    <file
+        datatype="plaintext"
+        original="messages"
+        product-name="frontend_templates"
+        source-language="en">
+        <body>
+            <trans-unit id="amount">
+                <source>Amount:</source>
+            </trans-unit>
+            <trans-unit id="bic">
+                <source>BIC:</source>
+            </trans-unit>
+            <trans-unit id="close">
+                <source>Close</source>
+            </trans-unit>
+            <trans-unit id="copy">
+                <source>Copy</source>
+            </trans-unit>
+            <trans-unit id="copyField">
+                <source>Copy %s</source>
+            </trans-unit>
+            <trans-unit id="iban">
+                <source>IBAN:</source>
+            </trans-unit>
+            <trans-unit id="payment">
+                <source>SEPA payment</source>
+            </trans-unit>
+            <trans-unit id="qrCode">
+                <source>SEPA payment QR code</source>
+            </trans-unit>
+            <trans-unit id="recipient">
+                <source>Recipient:</source>
+            </trans-unit>
+            <trans-unit id="reference">
+                <source>Payment reference:</source>
+            </trans-unit>
+            <trans-unit id="scan">
+                <source>Scan the QR code with your banking app or copy the payment details individually.</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

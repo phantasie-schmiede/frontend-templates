@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+    <file
+        datatype="plaintext"
+        original="messages"
+        product-name="frontend_templates"
+        source-language="en"
+        target-language="de">
+        <body>
+            <trans-unit id="amount">
+                <source>Amount in EUR (optional):</source>
+                <target>Betrag in EUR (optional):</target>
+            </trans-unit>
+            <trans-unit id="bic">
+                <source>BIC (optional):</source>
+                <target>BIC (optional):</target>
+            </trans-unit>
+            <trans-unit id="iban">
+                <source>IBAN:</source>
+                <target>IBAN:</target>
+            </trans-unit>
+            <trans-unit id="invalidAmount">
+                <source>Please enter a positive EUR amount with at most 9 digits before and 2 digits after the decimal separator.</source>
+                <target>Bitte gib einen positiven EUR-Betrag mit höchstens 9 Stellen vor dem Komma und 2 Nachkommastellen ein.</target>
+            </trans-unit>
+            <trans-unit id="invalidBic">
+                <source>The BIC is invalid. Please check the input; it must contain 8 or 11 characters.</source>
+                <target>Die BIC ist ungültig. Bitte prüfe die Eingabe; sie muss 8 oder 11 Zeichen enthalten.</target>
+            </trans-unit>
+            <trans-unit id="invalidCharacters">
+                <source>The recipient and payment reference must not contain control characters or line breaks.</source>
+                <target>Empfänger und Verwendungszweck dürfen keine Steuerzeichen oder Zeilenumbrüche enthalten.</target>
+            </trans-unit>
+            <trans-unit id="invalidIban">
+                <source>The IBAN is invalid. Please check the input.</source>
+                <target>Die IBAN ist ungültig. Bitte prüfe die Eingabe.</target>
+            </trans-unit>
+            <trans-unit id="invalidPayload">
+                <source>The payment data exceeds 331 UTF-8 bytes. Please shorten the recipient or payment reference.</source>
+                <target>Die Zahlungsdaten überschreiten 331 UTF-8-Bytes. Bitte kürze den Empfänger oder Verwendungszweck.</target>
+            </trans-unit>
+            <trans-unit id="invalidRecipient">
+                <source>Please enter a recipient with at most 70 characters.</source>
+                <target>Bitte gib einen Empfänger mit höchstens 70 Zeichen ein.</target>
+            </trans-unit>
+            <trans-unit id="invalidReference">
+                <source>The payment reference must not exceed 140 characters.</source>
+                <target>Der Verwendungszweck darf höchstens 140 Zeichen enthalten.</target>
+            </trans-unit>
+            <trans-unit id="payment">
+                <source>SEPA payment</source>
+                <target>SEPA-Zahlung</target>
+            </trans-unit>
+            <trans-unit id="recipient">
+                <source>Recipient:</source>
+                <target>Empfänger:</target>
+            </trans-unit>
+            <trans-unit id="reference">
+                <source>Payment reference (optional):</source>
+                <target>Verwendungszweck (optional):</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

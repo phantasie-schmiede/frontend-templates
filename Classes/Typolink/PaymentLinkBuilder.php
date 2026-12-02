@@ -1,0 +1,101 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * This file is part of PSBits Frontend Templates.
+ *
+ * For the full copyright and license information, please read the
+ * LICENSE.txt file that was distributed with this source code.
+ */
+
+namespace PSBits\FrontendTemplates\Typolink;
+
+use BaconQrCode\Common\ErrorCorrectionLevel;
+use BaconQrCode\Exception\InvalidArgumentException as QrInvalidArgumentException;
+use BaconQrCode\Renderer\Image\SvgImageBackEnd;
+use BaconQrCode\Renderer\ImageRenderer;
+use BaconQrCode\Renderer\RendererStyle\RendererStyle;
+use BaconQrCode\Writer;
+use InvalidArgumentException;
+use PSBits\FrontendTemplates\Utility\SepaPaymentUtility;
+use Psr\Http\Message\ServerRequestInterface;
+use TYPO3\CMS\Core\Page\AssetCollector;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
+use TYPO3\CMS\Core\View\ViewFactoryData;
+use TYPO3\CMS\Core\View\ViewFactoryInterface;
+use TYPO3\CMS\Frontend\Typolink\AbstractTypolinkBuilder;
+use TYPO3\CMS\Frontend\Typolink\LinkResult;
+use TYPO3\CMS\Frontend\Typolink\LinkResultInterface;
+use TYPO3\CMS\Frontend\Typolink\UnableToLinkException;
+
+final class PaymentLinkBuilder extends AbstractTypolinkBuilder
+{
+    /**
+     * @param array<string, mixed> $linkDetails
+     * @param array<string, mixed> $conf
+     * @throws InvalidArgumentException
+     * @throws UnableToLinkException
+     */
+    public function build(array &$linkDetails, string $linkText, string $target, array $conf): LinkResultInterface
+    {
+        return $this->buildLink($linkDetails, $conf, $this->contentObjectRenderer->getRequest(), $linkText);
+    }
+
+    /**
+     * This method is called directly by TYPO3 v14 and through build() by v13.
+     * The unused configuration parameter is required by TYPO3's calling convention.
+     *
+     * @param array<string, mixed> $linkDetails
+     * @param array<string, mixed> $configuration
+     * @throws InvalidArgumentException
+     * @throws QrInvalidArgumentException
+     * @throws UnableToLinkException
+     */
+    public function buildLink(array $linkDetails, array $configuration, ServerRequestInterface $request, string $linkText): LinkResultInterface
+    {
+        $feedback = $this->render('CopyFeedback', $request);
+        $result   = (new LinkResult($linkDetails['type'], '#'))
+            ->withLinkText($linkText)
+            ->withAttribute('data-psbits-copy-feedback', $feedback)
+            ->withAttribute('role', 'button');
+
+        try {
+            $payment = SepaPaymentUtility::normalize($linkDetails);
+        } catch (InvalidArgumentException $exception) {
+            throw new UnableToLinkException($exception->getMessage(), 1796200011, $exception, $linkText);
+        }
+
+        $renderer = new ImageRenderer(new RendererStyle(320, 16), new SvgImageBackEnd());
+        $qrCode   = (new Writer($renderer))->writeString(SepaPaymentUtility::payload($payment), 'UTF-8', ErrorCorrectionLevel::M());
+        $dialog   = $this->render('PaymentDialog', $request, [
+            'feedback' => $feedback,
+            'payment'  => $payment,
+            'qrCode'   => 'data:image/svg+xml;base64,' . base64_encode($qrCode),
+        ]);
+        $result = $result->withAttribute('aria-haspopup', 'dialog')->withAttribute('data-psbits-payment-dialog', $dialog);
+
+        GeneralUtility::makeInstance(AssetCollector::class)->addJavaScript(
+            'psbitsPaymentLinks',
+            'EXT:frontend_templates/Resources/Public/JavaScript/paymentLinks.js',
+            ['type' => 'module'],
+        );
+
+        return $result;
+    }
+
+    /**
+     * @param array<string, mixed> $variables
+     * @throws InvalidArgumentException
+     */
+    private function render(string $name, ServerRequestInterface $request, array $variables = []): string
+    {
+        $view = GeneralUtility::makeInstance(ViewFactoryInterface::class)->create(new ViewFactoryData(
+            templatePathAndFilename: 'EXT:frontend_templates/Resources/Private/Templates/Link/' . $name . '.html',
+            request: $request,
+        ));
+        $view->assignMultiple($variables);
+
+        return $view->render();
+    }
+}

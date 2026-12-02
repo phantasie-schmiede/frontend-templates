@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+    <file
+        datatype="plaintext"
+        original="messages"
+        product-name="frontend_templates"
+        source-language="en"
+        target-language="de">
+        <body>
+            <trans-unit id="linkClass.default">
+                <source>Default</source>
+                <target>Default</target>
+            </trans-unit>
+            <trans-unit id="linkClass.primary">
+                <source>Button (primary)</source>
+                <target>Button (primary)</target>
+            </trans-unit>
+            <trans-unit id="linkClass.secondary">
+                <source>Button (secondary)</source>
+                <target>Button (secondary)</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

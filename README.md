@@ -65,6 +65,30 @@ and source, and never attribute editorial sample statements to real people.
 
 After installing new blocks, update the TYPO3 database schema to add their generated fields and the facts table.
 
+## Link Wizard
+
+All wizard tabs use a fixed CSS class selector: **Default** (no class), **Button (primary)**
+(`btn btn-primary`) and **Button (secondary)** (`btn btn-secondary`). Unsupported classes on existing links
+are reset to Default in the wizard and replaced when saving; arbitrary classes cannot be entered.
+
+The link wizard provides two additional types for link fields and rich text:
+
+- **SEPA payment** collects a recipient name and IBAN, with optional BIC, EUR amount and payment reference.
+  Clicking always opens a Bootstrap dialog with an EPC/SEPA QR code and individually copyable payment details,
+  on desktop and mobile alike. QR codes are generated locally using TYPO3's bundled QR library; no payment
+  data is sent to an external service. The wizard checks the IBAN checksum, field formats and EPC size limits.
+- **Copy to clipboard** stores plain text independently of the visible link label. Clicking copies the exact
+  text, including whitespace and line breaks, without navigating.
+
+Both types show a localized “Copied” confirmation beside the clicked control for two seconds. If clipboard
+access fails, they show a persistent error and selectable text for manual copying. Clipboard access requires
+HTTPS (or localhost) and browser permission. Payment dialogs require the Bootstrap JavaScript supplied by
+the template set. Sites with a restrictive Content Security Policy must allow `data:` images for the QR code.
+
+The types are enabled by Page TSconfig. If a field-specific RTE configuration overrides `allowedTypes`, include
+`psbitsClipboard` and `psbitsPayment` there as well. Link fields with a restricted `allowedTypes` list also need
+these identifiers. After updating, flush the TYPO3 caches and publish extension assets as usual.
+
 ## Page Templates (Backend Layouts)
 
 Sixteen backend layouts are registered in `Configuration/TSconfig/Page/Includes/BackendLayouts/`, each mapping to a Fluid template in `Resources/Private/Templates/Page/` and a layout in `Resources/Private/Layouts/Page/`:
@@ -172,8 +196,9 @@ To provide additional content:
    hide it in navigation rather than disabling it.
 2. Enter its page ID in `footer.contentPid`.
 3. Editors add and sort **Footer block** elements in the dedicated column (`colPos = 200`).
-   Each block has an optional heading, rich text with the minimal RTE preset, and an optional
-   link with a label. Combine related information such as contact details and opening hours.
+   Each block has an optional heading, rich text with a minimal RTE preset that additionally
+   supports links, and an optional link with a label. Combine related information such as
+   contact details and opening hours.
 4. Record visibility, scheduling and frontend language overlays
    follow TYPO3's regular content rendering and the site's language fallback configuration.
 

@@ -1,7 +1,7 @@
 <f:layout name="Preview" />
 
 <f:section name="Content">
-    <f:format.html>{data.bodytext}</f:format.html>
+    <f:sanitize.html>{data.bodytext}</f:sanitize.html>
 
     <f:if condition="{data.link_label}">
         <p>{data.link_label}</p>

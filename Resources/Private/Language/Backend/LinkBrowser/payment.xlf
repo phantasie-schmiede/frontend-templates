@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+    <file
+        datatype="plaintext"
+        original="messages"
+        product-name="frontend_templates"
+        source-language="en">
+        <body>
+            <trans-unit id="amount">
+                <source>Amount in EUR (optional):</source>
+            </trans-unit>
+            <trans-unit id="bic">
+                <source>BIC (optional):</source>
+            </trans-unit>
+            <trans-unit id="iban">
+                <source>IBAN:</source>
+            </trans-unit>
+            <trans-unit id="invalidAmount">
+                <source>Please enter a positive EUR amount with at most 9 digits before and 2 digits after the decimal separator.</source>
+            </trans-unit>
+            <trans-unit id="invalidBic">
+                <source>The BIC is invalid. Please check the input; it must contain 8 or 11 characters.</source>
+            </trans-unit>
+            <trans-unit id="invalidCharacters">
+                <source>The recipient and payment reference must not contain control characters or line breaks.</source>
+            </trans-unit>
+            <trans-unit id="invalidIban">
+                <source>The IBAN is invalid. Please check the input.</source>
+            </trans-unit>
+            <trans-unit id="invalidPayload">
+                <source>The payment data exceeds 331 UTF-8 bytes. Please shorten the recipient or payment reference.</source>
+            </trans-unit>
+            <trans-unit id="invalidRecipient">
+                <source>Please enter a recipient with at most 70 characters.</source>
+            </trans-unit>
+            <trans-unit id="invalidReference">
+                <source>The payment reference must not exceed 140 characters.</source>
+            </trans-unit>
+            <trans-unit id="payment">
+                <source>SEPA payment</source>
+            </trans-unit>
+            <trans-unit id="recipient">
+                <source>Recipient:</source>
+            </trans-unit>
+            <trans-unit id="reference">
+                <source>Payment reference (optional):</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

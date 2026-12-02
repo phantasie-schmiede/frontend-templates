@@ -21,7 +21,6 @@ use Psr\Container\ContainerExceptionInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use ReflectionException;
 use RuntimeException;
-use TYPO3\CMS\Core\Context\Exception\AspectNotFoundException;
 use TYPO3\CMS\Core\View\ViewFactoryData;
 use TYPO3\CMS\Core\View\ViewFactoryInterface;
 use TYPO3\CMS\Core\View\ViewInterface;
@@ -39,7 +38,6 @@ readonly class ViewService
     }
 
     /**
-     * @throws AspectNotFoundException
      * @throws ContainerExceptionInterface
      * @throws Error
      * @throws InvalidArgumentException

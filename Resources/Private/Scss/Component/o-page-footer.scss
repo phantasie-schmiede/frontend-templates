@@ -1,0 +1,90 @@
+.page-footer {
+  overflow-wrap: anywhere;
+
+  &__blocks {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: minmax(0, 1fr);
+
+    &:not(:has(> :nth-child(2))) {
+      max-width: 40rem;
+    }
+
+    @include media-breakpoint-up(md) {
+      &:has(> :nth-child(2)) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @include media-breakpoint-up(xl) {
+      &:has(> :nth-child(3)) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      &:has(> :nth-child(4)) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+  }
+
+  .footer-block__text > :last-child {
+    margin-bottom: 0;
+  }
+
+  .footer-block__link {
+    border: 1px solid currentcolor;
+    color: inherit;
+    white-space: normal;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  @each $variant, $background in ("primary": $primary, "secondary": $secondary) {
+    &--#{$variant} {
+      --page-footer-background: #{$background};
+      --page-footer-color: #{color-contrast($background)};
+    }
+  }
+
+  &--colored {
+    --bs-heading-color: var(--page-footer-color);
+
+    background-color: var(--page-footer-background);
+    color: var(--page-footer-color);
+
+    a,
+    a:hover,
+    a:focus-visible,
+    .page-footer__copyright {
+      color: var(--page-footer-color) !important;
+    }
+
+    a {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+
+      &:hover {
+        text-decoration-thickness: 0.15em;
+      }
+    }
+
+    .border-bottom {
+      border-color: var(--page-footer-color) !important;
+    }
+
+    .nav-link {
+      min-height: 2.75rem;
+    }
+  }
+
+  a:focus-visible {
+    outline: 2px solid currentcolor;
+    outline-offset: 3px;
+  }
+
+  .footer-block__link {
+    min-height: 2.75rem;
+  }
+}

@@ -1,0 +1,22 @@
+mod.web_layout.BackendLayouts.footerContent {
+  config.backend_layout {
+    colCount = 1
+    rowCount = 1
+    rows.1.columns.1 {
+      colPos = 200
+      name = LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/footer.xlf:contentColumn
+    }
+  }
+
+  icon = EXT:frontend_templates/Resources/Public/Icons/BackendLayouts/OneColumn.svg
+  title = LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/footer.xlf:contentLayout
+}
+
+['pagets__footerContent' == page["backend_layout"]]
+TCEFORM.tt_content.CType.keepItems = psbits_footerblock
+
+mod.wizards.newContentElement.wizardItems {
+  common.show =
+  content_blocks.show = psbits_footerblock
+}
+[END]

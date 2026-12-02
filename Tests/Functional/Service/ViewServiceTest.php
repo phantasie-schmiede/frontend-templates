@@ -33,6 +33,7 @@ use TYPO3\CMS\Fluid\Core\Rendering\RenderingContextFactory;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
+use function array_filter;
 use function method_exists;
 use function strlen;
 use function substr;
@@ -91,9 +92,13 @@ class ViewServiceTest extends FunctionalTestCase
         $set = GeneralUtility::makeInstance(SetRegistry::class)->getSet('psbits/frontend-templates');
 
         self::assertNotNull($set);
-        self::assertCount(18, $set->settingsDefinitions);
+        $definitions = array_filter(
+            $set->settingsDefinitions,
+            static fn($definition): bool => 'frontendTemplates.socialMedia' === $definition->category
+        );
+        self::assertCount(18, $definitions);
 
-        foreach ($set->settingsDefinitions as $definition) {
+        foreach ($definitions as $definition) {
             self::assertSame('frontendTemplates.socialMedia', $definition->category);
             self::assertSame('', $definition->default);
             self::assertFalse($definition->readonly);

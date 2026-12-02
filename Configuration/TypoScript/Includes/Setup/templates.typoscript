@@ -7,6 +7,13 @@ plugin.tx_frontendtemplates {
   settings {
     alternativeWebsiteTitle = {$plugin.tx_frontendtemplates.settings.alternativeWebsiteTitle}
 
+    footer {
+      contentPid = {$plugin.tx_frontendtemplates.settings.footer.contentPid}
+      copyrightName = {$plugin.tx_frontendtemplates.settings.footer.copyrightName}
+      showCopyright = {$plugin.tx_frontendtemplates.settings.footer.showCopyright}
+      variant = {$plugin.tx_frontendtemplates.settings.footer.variant}
+    }
+
     logos {
       default {
         file = {$plugin.tx_frontendtemplates.settings.logos.default.file}

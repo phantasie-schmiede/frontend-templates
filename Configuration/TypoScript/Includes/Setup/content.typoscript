@@ -12,6 +12,18 @@ lib {
 }
 
 page.10.dataProcessing {
+  1796169600 = TYPO3\CMS\Frontend\DataProcessing\DatabaseQueryProcessor
+  1796169600 {
+    as = footerContent
+    if.isTrue = {$plugin.tx_frontendtemplates.settings.footer.contentPid}
+    orderBy = sorting
+    pidInList = {$plugin.tx_frontendtemplates.settings.footer.contentPid}
+    pidInList.intval = 1
+    table < lib.contentBlockDataProcessing.table
+    where = 200 = colPos AND 'psbits_footerblock' = CType
+    where.postUserFunc < lib.contentBlockDataProcessing.wherePostUserFunc
+  }
+
   1781966370 = TYPO3\CMS\Frontend\DataProcessing\DatabaseQueryProcessor
   1781966370 {
     as = stageContent

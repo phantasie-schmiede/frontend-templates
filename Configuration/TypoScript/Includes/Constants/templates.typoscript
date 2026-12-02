@@ -1,3 +1,4 @@
+# customsubcategory=footer=LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/footer.xlf:category
 # customsubcategory=logos=LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:subCategory.logos
 # customsubcategory=navigation=LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:subCategory.navigation
 # customsubcategory=socialMedia=LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:subCategory.socialMedia
@@ -10,6 +11,17 @@ plugin.tx_frontendtemplates {
   settings {
     # cat=plugin.tx_frontendtemplates/templates; type=string; label=LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.alternativeWebsiteTitle
     alternativeWebsiteTitle =
+
+    footer {
+      # cat=plugin.tx_frontendtemplates/footer; type=int+; label=LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/footer.xlf:contentPid
+      contentPid = 0
+      # cat=plugin.tx_frontendtemplates/footer; type=string; label=LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/footer.xlf:copyrightName
+      copyrightName =
+      # cat=plugin.tx_frontendtemplates/footer; type=boolean; label=LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/footer.xlf:showCopyright
+      showCopyright = 1
+      # cat=plugin.tx_frontendtemplates/footer; type=options[Transparent=transparent,Primary=primary,Secondary=secondary]; label=LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/footer.xlf:variant
+      variant = transparent
+    }
 
     logos {
       default {

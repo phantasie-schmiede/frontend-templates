@@ -13,6 +13,9 @@ page {
       pagets__blank = TEXT
       pagets__blank.value = {$plugin.tx_frontendtemplates.view.templateRootPath}Page/Blank.html
 
+      pagets__footerContent = TEXT
+      pagets__footerContent.value = {$plugin.tx_frontendtemplates.view.templateRootPath}Page/Blank.html
+
       pagets__grid-2x2 = TEXT
       pagets__grid-2x2.value = {$plugin.tx_frontendtemplates.view.templateRootPath}Page/Grid-2x2.html
 
@@ -64,6 +67,11 @@ page {
     partialRootPaths.0 = {$plugin.tx_frontendtemplates.view.partialRootPath}Page/
 
     settings < plugin.tx_frontendtemplates.settings
+
+    stdWrap {
+      addPageCacheTags = pages_{$plugin.tx_frontendtemplates.settings.footer.contentPid}
+      addPageCacheTags.if.isTrue = {$plugin.tx_frontendtemplates.settings.footer.contentPid}
+    }
 
     templateRootPaths.0 = {$plugin.tx_frontendtemplates.view.templateRootPath}Page/
   }

@@ -1,1 +1,3 @@
 @import 'EXT:frontend_templates/Configuration/TSconfig/Page/Includes/BackendLayouts/*.tsconfig'
+
+RTE.config.tt_content.bodytext.types.psbits_footerblock.preset = minimal

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+    <file
+        datatype="plaintext"
+        original="messages"
+        product-name="frontend_templates"
+        source-language="en"
+        target-language="de">
+        <body>
+            <trans-unit id="category">
+                <source>Footer</source>
+                <target>Footer</target>
+            </trans-unit>
+            <trans-unit id="contentColumn">
+                <source>Footer blocks (two to four recommended)</source>
+                <target>Footer-Inhaltsblöcke (zwei bis vier empfohlen)</target>
+            </trans-unit>
+            <trans-unit id="contentLayout">
+                <source>Footer content</source>
+                <target>Footer-Inhalte</target>
+            </trans-unit>
+            <trans-unit id="contentPid">
+                <source>Footer content page ID (0: no additional content)</source>
+                <target>Seiten-ID der Footer-Inhalte (0: keine zusätzlichen Inhalte)</target>
+            </trans-unit>
+            <trans-unit id="copyrightName">
+                <source>Copyright name (empty: website title)</source>
+                <target>Copyright-Name (leer: Website-Titel)</target>
+            </trans-unit>
+            <trans-unit id="showCopyright">
+                <source>Show copyright</source>
+                <target>Copyright anzeigen</target>
+            </trans-unit>
+            <trans-unit id="variant">
+                <source>Footer appearance</source>
+                <target>Footer-Gestaltung</target>
+            </trans-unit>
+            <trans-unit id="variant.primary">
+                <source>Primary theme color</source>
+                <target>Primäre Theme-Farbe</target>
+            </trans-unit>
+            <trans-unit id="variant.secondary">
+                <source>Secondary theme color</source>
+                <target>Sekundäre Theme-Farbe</target>
+            </trans-unit>
+            <trans-unit id="variant.transparent">
+                <source>Transparent</source>
+                <target>Transparent</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

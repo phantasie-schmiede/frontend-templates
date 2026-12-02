@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+    <file
+        datatype="plaintext"
+        original="messages"
+        product-name="frontend_templates"
+        source-language="en">
+        <body>
+            <trans-unit id="category">
+                <source>Footer</source>
+            </trans-unit>
+            <trans-unit id="contentColumn">
+                <source>Footer blocks (two to four recommended)</source>
+            </trans-unit>
+            <trans-unit id="contentLayout">
+                <source>Footer content</source>
+            </trans-unit>
+            <trans-unit id="contentPid">
+                <source>Footer content page ID (0: no additional content)</source>
+            </trans-unit>
+            <trans-unit id="copyrightName">
+                <source>Copyright name (empty: website title)</source>
+            </trans-unit>
+            <trans-unit id="showCopyright">
+                <source>Show copyright</source>
+            </trans-unit>
+            <trans-unit id="variant">
+                <source>Footer appearance</source>
+            </trans-unit>
+            <trans-unit id="variant.primary">
+                <source>Primary theme color</source>
+            </trans-unit>
+            <trans-unit id="variant.secondary">
+                <source>Secondary theme color</source>
+            </trans-unit>
+            <trans-unit id="variant.transparent">
+                <source>Transparent</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

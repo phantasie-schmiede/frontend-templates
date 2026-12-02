@@ -6,25 +6,78 @@
         name="siteConfiguration"
         value="{foundation:globalVariables.siteConfiguration(path: 'configuration')}" />
 
-    <div class="container">
-        <footer class="my-4 py-3">
-            <f:if condition="{footerNavigation}">
-                <f:render
-                    arguments="{footerNavigation: footerNavigation}"
-                    partial="Navigation/Footer" />
-            </f:if>
+    <f:if
+        condition="'primary' == {settings.footer.variant} || 'secondary' == {settings.footer.variant}">
+        <f:then>
+            <footer
+                class="mt-4 page-footer page-footer--colored page-footer--{settings.footer.variant} py-4">
+                <div class="{containerClass}">
+                    <f:render
+                        arguments="{_all}"
+                        section="Content" />
+                </div>
+            </footer>
+        </f:then>
+        <f:else>
+            <div class="{containerClass}">
+                <div class="container">
+                    <footer class="my-4 page-footer py-3">
+                        <f:render
+                            arguments="{_all}"
+                            section="Content" />
+                    </footer>
+                </div>
+            </div>
+        </f:else>
+    </f:if>
 
+    <f:section name="Content">
+        <f:variable name="blocks">
+            <f:for
+                as="contentElement"
+                each="{footerContent}">
+                <f:variable name="block">
+                    <f:cObject
+                        data="{contentElement.data}"
+                        table="tt_content"
+                        typoscriptObjectPath="tt_content.{contentElement.data.CType}" />
+                </f:variable>
+
+                <f:if condition="{block -> f:format.trim()}">
+                    <div class="page-footer__item">
+                        {block -> f:format.raw()}
+                    </div>
+                </f:if>
+            </f:for>
+        </f:variable>
+
+        <f:if condition="{blocks -> f:format.trim()}">
+            <div class="mb-4 page-footer__blocks">
+                {blocks -> f:format.raw()}
+            </div>
+        </f:if>
+
+        <f:if condition="{footerNavigation}">
             <f:render
-                arguments="{socialMedia: settings.socialMedia}"
-                partial="Navigation/SocialMedia" />
+                arguments="{footerNavigation: footerNavigation}"
+                partial="Navigation/Footer" />
+        </f:if>
 
-            <p class="text-body-secondary text-center">
+        <f:render
+            arguments="{socialMedia: settings.socialMedia}"
+            partial="Navigation/SocialMedia" />
+
+        <f:if condition="{settings.footer.showCopyright} || !{settings.footer}">
+            <p class="page-footer__copyright text-body-secondary text-center">
                 ©
                 <f:format.date
                     date="now"
                     format="Y" />
-                {siteConfiguration.websiteTitle}
+                <f:if condition="{settings.footer.copyrightName}">
+                    <f:then>{settings.footer.copyrightName}</f:then>
+                    <f:else>{siteConfiguration.websiteTitle}</f:else>
+                </f:if>
             </p>
-        </footer>
-    </div>
+        </f:if>
+    </f:section>
 </html>

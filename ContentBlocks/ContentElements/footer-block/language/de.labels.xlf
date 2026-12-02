@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+    <file
+        datatype="plaintext"
+        original="messages"
+        product-name="frontend_templates"
+        source-language="en"
+        target-language="de">
+        <body>
+            <trans-unit id="description">
+                <source>Compact footer content for addresses, contact details, opening hours or donations</source>
+                <target>Kompakte Footer-Inhalte für Anschrift, Kontakt, Öffnungszeiten oder Spenden</target>
+            </trans-unit>
+            <trans-unit id="link_label.label">
+                <source>Link label</source>
+                <target>Linktext</target>
+            </trans-unit>
+            <trans-unit id="title">
+                <source>Footer block</source>
+                <target>Footer-Inhaltsblock</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

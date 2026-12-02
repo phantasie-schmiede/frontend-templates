@@ -1,0 +1,26 @@
+<html
+    data-namespace-typo3-fluid="true"
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers">
+    <f:if
+        condition="{data.header} || {data.bodytext} || ({data.header_link} && {data.link_label})">
+        <div class="footer-block">
+            <f:if condition="{data.header}">
+                <h2 class="h5 mb-3">{data.header}</h2>
+            </f:if>
+
+            <f:if condition="{data.bodytext}">
+                <div class="footer-block__text">
+                    <f:format.html>{data.bodytext}</f:format.html>
+                </div>
+            </f:if>
+
+            <f:if condition="{data.header_link} && {data.link_label}">
+                <f:link.typolink
+                    class="btn footer-block__link mt-2"
+                    parameter="{data.header_link}">
+                    {data.link_label}
+                </f:link.typolink>
+            </f:if>
+        </div>
+    </f:if>
+</html>

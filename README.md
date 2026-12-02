@@ -146,6 +146,55 @@ The site set also provides crop variant configuration for `desktop`, `tablet`, a
 
 Eight Bootstrap color variables are configurable via [ws-scss](https://github.com/wapplersystems/ws-scss) constants (`plugin.tx_wsscss.variables`): `primary`, `secondary`, `success`, `danger`, `warning`, `info`, `dark`, `light`.
 
+## Configurable Footer
+
+The Default page layout renders the footer; Blank and Grid layouts are footer-free.
+Without additional configuration, the transparent footer shows a navigation,
+social media links and copyright line.
+
+Administrators configure **Site Management → Settings → Footer**:
+
+| Setting | Default | Purpose |
+|---------|---------|---------|
+| `footer.contentPid` | `0` | Page containing additional footer blocks; `0` disables the additional content. |
+| `footer.variant` | `transparent` | `transparent`, `primary` or `secondary`. |
+| `footer.showCopyright` | `true` | Display the automatic current year and copyright name. |
+| `footer.copyrightName` | Empty | Language-neutral rights holder; falls back to the website title. |
+| `navigation.footer` | `0` | Parent page of the footer menu items. |
+
+All keys are below `plugin.tx_frontendtemplates.settings`. Classic TypoScript installations
+can configure the same footer options in the constants module.
+
+To provide additional content:
+
+1. Create a central, non-menu page **Footer content** within the site and select the
+   **Footer content** backend layout. Keep the page accessible to frontend requests;
+   hide it in navigation rather than disabling it.
+2. Enter its page ID in `footer.contentPid`.
+3. Editors add and sort **Footer block** elements in the dedicated column (`colPos = 200`).
+   Each block has an optional heading, rich text with the minimal RTE preset, and an optional
+   link with a label. Combine related information such as contact details and opening hours.
+4. Record visibility, scheduling and frontend language overlays
+   follow TYPO3's regular content rendering and the site's language fallback configuration.
+
+Only footer blocks in the dedicated column are rendered. Two to four blocks are recommended,
+but there is no hard limit or truncation. Empty rendered blocks do not create grid cells.
+On small screens all blocks stack in editorial order; from `md` there are up to two columns,
+and from `xl` up to four (three when there are exactly three blocks). Additional blocks wrap
+to new rows. One block has a limited reading width. No mobile-only hiding or accordions are used.
+
+Primary and secondary variants cover the full footer width while keeping content in the
+page layout's container. Their text color is calculated from the actual SCSS theme color
+using Bootstrap's `color-contrast()`. Links, icons, copyright, borders and focus indicators
+use the matching foreground color; donation buttons never rely on primary-on-primary.
+Rebuild the ws-scss stylesheets after changing theme colors and verify text contrast
+(at least 4.5:1), hover/focus states and long e-mail addresses or IBANs. Runtime CSS-variable
+color overrides do not recalculate the compiled contrast color.
+
+After updating the extension, update the TYPO3 database schema if requested, flush TYPO3
+caches and regenerate the ws-scss assets. Grant editors access to the footer content page;
+site settings remain administrator-managed.
+
 ## Global Template Variables
 
 Global variables are available in Fluid via the `templates` namespace:

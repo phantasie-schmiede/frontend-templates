@@ -1,0 +1,15 @@
+name: psbits/footer-block
+fields:
+  - identifier: header
+    useExistingField: true
+  - identifier: bodytext
+    enableRichtext: true
+    useExistingField: true
+  - identifier: header_link
+    useExistingField: true
+  - identifier: link_label
+    type: Text
+group: content_blocks
+labelField: header
+prefixType: vendor
+vendorPrefix: tx_frontendtemplates

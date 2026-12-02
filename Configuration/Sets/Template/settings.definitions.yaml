@@ -1,8 +1,39 @@
 categories:
+  frontendTemplates.footer:
+    label: 'LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/footer.xlf:category'
   frontendTemplates.socialMedia:
     label: 'LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:subCategory.socialMedia'
 
 settings:
+  plugin.tx_frontendtemplates.settings.footer.contentPid:
+    category: frontendTemplates.footer
+    default: 0
+    label: 'LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/footer.xlf:contentPid'
+    type: int
+  plugin.tx_frontendtemplates.settings.footer.copyrightName:
+    category: frontendTemplates.footer
+    default: ''
+    label: 'LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/footer.xlf:copyrightName'
+    type: string
+  plugin.tx_frontendtemplates.settings.footer.showCopyright:
+    category: frontendTemplates.footer
+    default: true
+    label: 'LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/footer.xlf:showCopyright'
+    type: bool
+  plugin.tx_frontendtemplates.settings.footer.variant:
+    category: frontendTemplates.footer
+    default: transparent
+    enum:
+      transparent: 'LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/footer.xlf:variant.transparent'
+      primary: 'LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/footer.xlf:variant.primary'
+      secondary: 'LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/footer.xlf:variant.secondary'
+    label: 'LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/footer.xlf:variant'
+    type: string
+  plugin.tx_frontendtemplates.settings.navigation.footer:
+    category: frontendTemplates.footer
+    default: 0
+    label: 'LLL:EXT:frontend_templates/Resources/Private/Language/Backend/Configuration/TypoScript/constants.xlf:settings.navigation.footer'
+    type: int
   plugin.tx_frontendtemplates.settings.socialMedia.bluesky:
     category: frontendTemplates.socialMedia
     default: ''

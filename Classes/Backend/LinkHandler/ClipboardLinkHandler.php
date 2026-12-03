@@ -83,7 +83,9 @@ final class ClipboardLinkHandler implements LinkHandlerInterface, LinkHandlerVie
         return $fieldDefinitions;
     }
 
-    /** @throws InvalidArgumentException */
+    /**
+     * @throws InvalidArgumentException
+     */
     public function render(ServerRequestInterface $request): string
     {
         GeneralUtility::makeInstance(PageRenderer::class)->loadJavaScriptModule('@psbits/frontend-templates/Backend/clipboard-link-handler.js');

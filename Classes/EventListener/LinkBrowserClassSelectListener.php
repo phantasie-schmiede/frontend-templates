@@ -11,7 +11,6 @@ declare(strict_types=1);
 
 namespace PSBits\FrontendTemplates\EventListener;
 
-use InvalidArgumentException;
 use TYPO3\CMS\Backend\Controller\Event\ModifyLinkHandlersEvent;
 use TYPO3\CMS\Core\Attribute\AsEventListener;
 use TYPO3\CMS\Core\Page\PageRenderer;
@@ -22,7 +21,6 @@ final readonly class LinkBrowserClassSelectListener
     {
     }
 
-    /** @throws InvalidArgumentException */
     #[AsEventListener(identifier: 'frontend-templates/link-browser-class-select')]
     public function __invoke(ModifyLinkHandlersEvent $event): void
     {

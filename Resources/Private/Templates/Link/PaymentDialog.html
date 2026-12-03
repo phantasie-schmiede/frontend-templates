@@ -40,7 +40,12 @@
                                         key="LLL:EXT:frontend_templates/Resources/Private/Language/Frontend/Link/payment.xlf:{field}" />
                                 </dt>
                                 <dd class="mb-3 text-break">
-                                    <span class="user-select-all">{value}</span>
+                                    <span class="user-select-all">
+                                        <f:if condition="'iban' == {field}">
+                                            <f:then>{formattedIban}</f:then>
+                                            <f:else>{value}</f:else>
+                                        </f:if>
+                                    </span>
 
                                     <f:if condition="{field} == 'amount'">
                                         EUR

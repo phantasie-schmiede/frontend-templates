@@ -71,6 +71,9 @@ class PaymentLinkTest extends FunctionalTestCase
         self::assertStringContainsString('Parish &amp; friends', $dialog);
         self::assertStringNotContainsString('<thanks>', $dialog);
         self::assertStringContainsString('data-psbits-copy-text="12.50"', $dialog);
+        self::assertStringContainsString('DE89 3704 0044 0532 0130 00', $dialog);
+        self::assertStringContainsString('data-psbits-copy-text="DE89370400440532013000"', $dialog);
+        self::assertStringContainsString('data-psbits-copy-manual=', $link->getAttribute('data-psbits-copy-feedback'));
         self::assertStringNotContainsString('bank://', $dialog);
         self::assertArrayHasKey('psbitsPaymentLinks', GeneralUtility::makeInstance(AssetCollector::class)->getJavaScripts());
 

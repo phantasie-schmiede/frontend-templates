@@ -29,6 +29,7 @@ use TYPO3\CMS\Frontend\Typolink\LinkResult;
 use TYPO3\CMS\Frontend\Typolink\LinkResultInterface;
 use TYPO3\CMS\Frontend\Typolink\UnableToLinkException;
 
+use function implode;
 use function str_replace;
 
 final class PaymentLinkBuilder extends AbstractTypolinkBuilder
@@ -71,9 +72,10 @@ final class PaymentLinkBuilder extends AbstractTypolinkBuilder
         $renderer = new ImageRenderer(new RendererStyle(320, 16), new SvgImageBackEnd());
         $qrCode   = (new Writer($renderer))->writeString(SepaPaymentUtility::payload($payment), 'UTF-8', ErrorCorrectionLevel::M());
         $dialog   = $this->render('PaymentDialog', $request, [
-            'feedback' => $feedback,
-            'payment'  => $payment,
-            'qrCode'   => 'data:image/svg+xml;base64,' . base64_encode($qrCode),
+            'feedback'      => $feedback,
+            'formattedIban' => implode(' ', str_split($payment['iban'], 4)),
+            'payment'       => $payment,
+            'qrCode'        => 'data:image/svg+xml;base64,' . base64_encode($qrCode),
         ]);
         $result = $result->withAttribute('aria-haspopup', 'dialog')->withAttribute('data-psbits-payment-dialog', $dialog);
 

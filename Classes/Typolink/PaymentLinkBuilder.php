@@ -29,6 +29,8 @@ use TYPO3\CMS\Frontend\Typolink\LinkResult;
 use TYPO3\CMS\Frontend\Typolink\LinkResultInterface;
 use TYPO3\CMS\Frontend\Typolink\UnableToLinkException;
 
+use function str_replace;
+
 final class PaymentLinkBuilder extends AbstractTypolinkBuilder
 {
     /**
@@ -96,6 +98,7 @@ final class PaymentLinkBuilder extends AbstractTypolinkBuilder
         ));
         $view->assignMultiple($variables);
 
-        return $view->render();
+        // Attribute line breaks would be treated as paragraphs by RTE encapsLines processing.
+        return str_replace(["\r\n", "\r", "\n"], ' ', $view->render());
     }
 }

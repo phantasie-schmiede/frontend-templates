@@ -30,6 +30,8 @@ use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
 use TYPO3\CMS\Frontend\Typolink\LinkFactory;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
+use function substr_count;
+
 #[IgnoreDeprecations]
 class PaymentLinkTest extends FunctionalTestCase
 {
@@ -76,6 +78,26 @@ class PaymentLinkTest extends FunctionalTestCase
         $document->loadHTML($dialog);
         self::assertSame(4, $document->getElementsByTagName('dd')->length);
         self::assertSame('Copy Recipient:', $document->getElementsByTagName('button')->item(3)->getAttribute('aria-label'));
+    }
+
+    #[Test]
+    public function paymentLinkSurvivesRteParagraphWrapping(): void
+    {
+        $request                  = FrontendRequestFactory::createFrontendRequest('tx_frontendtemplates');
+        $GLOBALS['TYPO3_REQUEST'] = $request;
+        $renderer                 = GeneralUtility::makeInstance(ContentObjectRenderer::class);
+        $renderer->setRequest($request);
+        $url = (new CorePaymentLinkHandler())->asString([
+            'iban'      => 'DE89370400440532013000',
+            'recipient' => 'Parish',
+        ]);
+        $link = GeneralUtility::makeInstance(LinkFactory::class)->create('Payment', ['parameter' => $url], $renderer);
+        $html = $renderer->encaps_lineSplit($link->getHtml(), ['encapsTagList' => 'p', 'nonWrappedTag' => 'P']);
+
+        self::assertSame(1, substr_count($html, '<p>'));
+        self::assertStringContainsString('data-psbits-copy-feedback=', $html);
+        self::assertStringContainsString('data-psbits-payment-dialog=', $html);
+        self::assertStringContainsString('>Payment</a></p>', $html);
     }
 
     #[Test]

@@ -44,6 +44,7 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
 use function class_exists;
 use function json_encode;
+use function substr_count;
 
 #[IgnoreDeprecations]
 class ClipboardLinkTest extends FunctionalTestCase
@@ -86,6 +87,23 @@ class ClipboardLinkTest extends FunctionalTestCase
         self::assertStringContainsString('Copied', $link->getAttribute('data-psbits-copy-feedback'));
         self::assertStringNotContainsString('<text>', $link->getHtml());
         self::assertArrayHasKey('psbitsClipboardLinks', GeneralUtility::makeInstance(AssetCollector::class)->getJavaScripts());
+    }
+
+    #[Test]
+    public function clipboardLinkSurvivesRteParagraphWrapping(): void
+    {
+        $request                  = FrontendRequestFactory::createFrontendRequest('tx_frontendtemplates');
+        $GLOBALS['TYPO3_REQUEST'] = $request;
+        $renderer                 = GeneralUtility::makeInstance(ContentObjectRenderer::class);
+        $renderer->setRequest($request);
+        $url  = (new CoreClipboardLinkHandler())->asString(['text' => 'Copy me']);
+        $link = GeneralUtility::makeInstance(LinkFactory::class)->create('Copy', ['parameter' => $url], $renderer);
+        $html = $renderer->encaps_lineSplit($link->getHtml(), ['encapsTagList' => 'p', 'nonWrappedTag' => 'P']);
+
+        self::assertSame(1, substr_count($html, '<p>'));
+        self::assertStringContainsString('data-psbits-copy-feedback=', $html);
+        self::assertStringContainsString('data-psbits-copy-text="Copy me"', $html);
+        self::assertStringContainsString('>Copy</a></p>', $html);
     }
 
     #[Test]

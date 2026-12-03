@@ -23,6 +23,7 @@ use TYPO3\CMS\Frontend\Typolink\LinkResultInterface;
 use TYPO3\CMS\Frontend\Typolink\UnableToLinkException;
 
 use function is_string;
+use function str_replace;
 
 final class ClipboardLinkBuilder extends AbstractTypolinkBuilder
 {
@@ -64,7 +65,8 @@ final class ClipboardLinkBuilder extends AbstractTypolinkBuilder
 
         return (new LinkResult($linkDetails['type'], '#'))
             ->withLinkText($linkText)
-            ->withAttribute('data-psbits-copy-feedback', $view->render())
+            // Attribute line breaks would be treated as paragraphs by RTE encapsLines processing.
+            ->withAttribute('data-psbits-copy-feedback', str_replace(["\r\n", "\r", "\n"], ' ', $view->render()))
             ->withAttribute('data-psbits-copy-text', $linkDetails['text'])
             ->withAttribute('role', 'button');
     }

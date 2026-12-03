@@ -7,13 +7,25 @@
         source-language="en"
         target-language="de">
         <body>
+            <trans-unit id="close">
+                <source>Close</source>
+                <target>Schließen</target>
+            </trans-unit>
             <trans-unit id="copied">
                 <source>Copied</source>
                 <target>Kopiert</target>
             </trans-unit>
+            <trans-unit id="copy">
+                <source>Copy to clipboard</source>
+                <target>In die Zwischenablage kopieren</target>
+            </trans-unit>
             <trans-unit id="copyError">
                 <source>Copying failed. Please copy the text manually.</source>
                 <target>Kopieren nicht möglich. Bitte Text manuell kopieren.</target>
+            </trans-unit>
+            <trans-unit id="copyErrorTitle">
+                <source>Automatic copying unavailable</source>
+                <target>Automatisches Kopieren nicht möglich</target>
             </trans-unit>
             <trans-unit id="manualCopy">
                 <source>Text for manual copying</source>

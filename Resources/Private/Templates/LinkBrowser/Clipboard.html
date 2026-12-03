@@ -14,13 +14,14 @@
                     <f:translate
                         key="LLL:EXT:frontend_templates/Resources/Private/Language/Backend/LinkBrowser/clipboard.xlf:text" />
                 </label>
+                <!-- Preserve the exact value: whitespace inside a textarea is part of its content. -->
+                <!-- prettier-ignore -->
                 <textarea
                     class="form-control"
                     id="psbits-text"
                     name="text"
                     required
-                    rows="5">
-                    {values.text}</textarea>
+                    rows="5">{values.text}</textarea>
             </div>
             <button
                 class="btn btn-primary"

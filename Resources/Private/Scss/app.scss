@@ -85,6 +85,32 @@ body {
   opacity: 0.25;
 }
 
+.psbits-copy-button {
+  min-height: 28px;
+  min-width: 28px;
+  position: relative;
+
+  &:focus-visible .psbits-copy-tooltip:not([hidden]),
+  &:hover .psbits-copy-tooltip:not([hidden]) {
+    display: block;
+  }
+}
+
+.psbits-copy-tooltip {
+  background: var(--bs-emphasis-color);
+  border-radius: var(--bs-border-radius);
+  bottom: 100%;
+  color: var(--bs-body-bg);
+  display: none;
+  font-size: 0.875rem;
+  left: 50%;
+  padding: 0.25rem 0.5rem;
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  z-index: 1080;
+}
+
 .navbar-brand {
   @include media-breakpoint-up(lg) {
     max-width: 25%;

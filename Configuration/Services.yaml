@@ -7,6 +7,9 @@ services:
   PSBits\FrontendTemplates\:
     resource: '../Classes/*'
 
+  PSBits\FrontendTemplates\Service\ViewService:
+    public: true
+
   PSBits\FrontendTemplates\Updates\ExtensionFieldPrefixUpgradeWizard:
     tags:
       - name: install.upgradewizard

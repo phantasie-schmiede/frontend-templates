@@ -6,11 +6,20 @@
         product-name="frontend_templates"
         source-language="en">
         <body>
+            <trans-unit id="close">
+                <source>Close</source>
+            </trans-unit>
             <trans-unit id="copied">
                 <source>Copied</source>
             </trans-unit>
+            <trans-unit id="copy">
+                <source>Copy to clipboard</source>
+            </trans-unit>
             <trans-unit id="copyError">
                 <source>Copying failed. Please copy the text manually.</source>
+            </trans-unit>
+            <trans-unit id="copyErrorTitle">
+                <source>Automatic copying unavailable</source>
             </trans-unit>
             <trans-unit id="manualCopy">
                 <source>Text for manual copying</source>

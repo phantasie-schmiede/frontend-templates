@@ -1,20 +1,63 @@
-const feedbackElements = new WeakMap();
+let feedbackId = 0;
 
-async function copyToClipboard(element) {
-    let feedback = feedbackElements.get(element);
+function showCopyError(element, feedback) {
+    const error = document.querySelector('[data-psbits-copy-error-template]').content.firstElementChild.cloneNode(true);
+    const id = `psbits-copy-error-${++feedbackId}`;
+    error.querySelector('[data-psbits-copy-error-title]').id = `${id}-title`;
+    error.querySelector('[data-psbits-copy-error-description]').id = `${id}-description`;
+    const manualCopy = error.querySelector('[data-psbits-copy-manual]');
+    manualCopy.setAttribute('aria-describedby', `${id}-description`);
+    manualCopy.value = element.dataset.psbitsCopyText;
+    const modal = element.closest('.modal');
+    const close = () => {
+        if (!feedback.copyError?.contains(error)) {
+            return;
+        }
 
-    if (!feedback) {
-        const template = document.createElement('template');
-        template.innerHTML = element.dataset.psbitsCopyFeedback;
-        feedback = template.content.firstElementChild;
-        element.after(feedback);
-        feedbackElements.set(element, feedback);
+        feedback.copyError.remove();
+        feedback.copyError = null;
+        element.focus();
+    };
+
+    if (modal) {
+        error.setAttribute('role', 'region');
+        error.setAttribute('aria-labelledby', `${id}-title`);
+        modal.querySelector('.modal-body').append(error);
+        feedback.copyError = error;
+        error.querySelector('[data-psbits-copy-error-close]').addEventListener('click', close);
+    } else {
+        const dialog = document.querySelector('[data-psbits-copy-error-modal-template]').content.firstElementChild.cloneNode(true);
+        dialog.setAttribute('aria-labelledby', `${id}-title`);
+        dialog.setAttribute('aria-describedby', `${id}-description`);
+        error.className = '';
+        dialog.querySelector('.modal-body').append(error);
+        document.body.append(dialog);
+        feedback.copyError = dialog;
+        const errorModal = new bootstrap.Modal(dialog);
+        dialog.addEventListener('hidden.bs.modal', () => {
+            errorModal.dispose();
+            close();
+        }, { once: true });
+        dialog.addEventListener('shown.bs.modal', () => {
+            manualCopy.focus();
+            manualCopy.select();
+        }, { once: true });
+        error.querySelector('[data-psbits-copy-error-close]').addEventListener('click', () => errorModal.hide());
+        errorModal.show();
+        return;
     }
 
+    manualCopy.focus();
+    manualCopy.select();
+}
+
+async function copyToClipboard(element) {
+    const feedback = element.closest('[data-psbits-copy-control]').querySelector('[data-psbits-copy-status]');
+
     clearTimeout(feedback.copyTimeout);
-    const error = feedback.querySelector('[data-psbits-copy-error]');
     const success = feedback.querySelector('[data-psbits-copy-success]');
-    error.classList.add('d-none');
+    feedback.copyError?.remove();
+    feedback.copyError = null;
     success.classList.add('d-none');
 
     try {
@@ -24,11 +67,7 @@ async function copyToClipboard(element) {
             success.classList.add('d-none');
         }, 2000);
     } catch {
-        const manualCopy = feedback.querySelector('[data-psbits-copy-manual]');
-        manualCopy.value = element.dataset.psbitsCopyText;
-        error.classList.remove('d-none');
-        manualCopy.focus();
-        manualCopy.select();
+        showCopyError(element, feedback);
     }
 }
 
@@ -44,9 +83,30 @@ document.addEventListener('click', (event) => {
     copyToClipboard(element);
 });
 
+function showTooltip(event) {
+    const button = event.target.closest('button[data-psbits-copy-text]');
+
+    if (button) {
+        let tooltip = button.querySelector('[role="tooltip"]');
+
+        if (!tooltip) {
+            tooltip = document.createElement('span');
+            tooltip.className = 'psbits-copy-tooltip';
+            tooltip.id = `psbits-copy-tooltip-${++feedbackId}`;
+            tooltip.setAttribute('role', 'tooltip');
+            tooltip.textContent = button.getAttribute('aria-label');
+            button.setAttribute('aria-describedby', tooltip.id);
+            button.append(tooltip);
+        }
+
+        tooltip.hidden = false;
+    }
+}
+
+document.addEventListener('focusin', showTooltip);
+document.addEventListener('pointerover', showTooltip);
 document.addEventListener('keydown', (event) => {
-    if (' ' === event.key && event.target.matches('a[role="button"][data-psbits-copy-text]')) {
-        event.preventDefault();
-        event.target.click();
+    if ('Escape' === event.key) {
+        document.querySelectorAll('.psbits-copy-tooltip').forEach(tooltip => { tooltip.hidden = true; });
     }
 });

@@ -33,7 +33,7 @@ final class ClipboardLinkHandler implements LinkHandlerInterface, LinkHandlerVie
     /** @param array<string, mixed> $linkParts */
     public function canHandleLink(array $linkParts): bool
     {
-        if (self::IDENTIFIER !== ($linkParts['url']['type'] ?? '')) {
+        if (self::IDENTIFIER !== ($linkParts['type'] ?? '')) {
             return false;
         }
 
@@ -75,7 +75,7 @@ final class ClipboardLinkHandler implements LinkHandlerInterface, LinkHandlerVie
 
     public function isUpdateSupported(): bool
     {
-        return false;
+        return true;
     }
 
     public function modifyLinkAttributes(array $fieldDefinitions): array

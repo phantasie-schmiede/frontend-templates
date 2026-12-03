@@ -1,30 +1,33 @@
 <html
     data-namespace-typo3-fluid="true"
-    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers">
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:foundation="http://typo3.org/ns/PSBits/Foundation/ViewHelpers"
+    xmlns:frontendTemplates="http://typo3.org/ns/PSBits/FrontendTemplates/ViewHelpers">
+    <foundation:translation.registerLanguageFile
+        file="EXT:frontend_templates/Resources/Private/Language/Frontend/Link/payment.xlf" />
+
     <div
-        aria-label="{f:translate(key: 'LLL:EXT:frontend_templates/Resources/Private/Language/Frontend/Link/payment.xlf:payment')}"
+        aria-label="{foundation:translate(id: 'payment:payment')}"
         class="fade modal"
         tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
                     <h2 class="fs-5 modal-title">
-                        <f:translate
-                            key="LLL:EXT:frontend_templates/Resources/Private/Language/Frontend/Link/payment.xlf:payment" />
+                        <foundation:translate id="payment:payment" />
                     </h2>
                     <button
-                        aria-label="{f:translate(key: 'LLL:EXT:frontend_templates/Resources/Private/Language/Frontend/Link/payment.xlf:close')}"
+                        aria-label="{foundation:translate(id: 'payment:close')}"
                         class="btn-close"
                         data-bs-dismiss="modal"
                         type="button"></button>
                 </div>
                 <div class="modal-body">
                     <p>
-                        <f:translate
-                            key="LLL:EXT:frontend_templates/Resources/Private/Language/Frontend/Link/payment.xlf:scan" />
+                        <foundation:translate id="payment:scan" />
                     </p>
                     <img
-                        alt="{f:translate(key: 'LLL:EXT:frontend_templates/Resources/Private/Language/Frontend/Link/payment.xlf:qrCode')}"
+                        alt="{foundation:translate(id: 'payment:qrCode')}"
                         class="d-block img-fluid mb-3 mx-auto"
                         height="320"
                         src="{qrCode}"
@@ -36,10 +39,12 @@
                             key="field">
                             <f:if condition="{value} != ''">
                                 <dt>
-                                    <f:translate
-                                        key="LLL:EXT:frontend_templates/Resources/Private/Language/Frontend/Link/payment.xlf:{field}" />
+                                    <foundation:translate
+                                        id="payment:{field}" />
                                 </dt>
-                                <dd class="mb-3 text-break">
+                                <dd
+                                    class="mb-3 text-break"
+                                    data-psbits-copy-control="">
                                     <span class="user-select-all">
                                         <f:if condition="'iban' == {field}">
                                             <f:then>{formattedIban}</f:then>
@@ -52,14 +57,18 @@
                                     </f:if>
 
                                     <button
-                                        aria-label="{f:translate(key: 'LLL:EXT:frontend_templates/Resources/Private/Language/Frontend/Link/payment.xlf:copyField', arguments: {0: '{f:translate(key: \'LLL:EXT:frontend_templates/Resources/Private/Language/Frontend/Link/payment.xlf:{field}\')}'})}"
-                                        class="btn btn-outline-secondary btn-sm ms-2"
-                                        data-psbits-copy-feedback="{feedback}"
+                                        aria-label="{foundation:translate(id: 'payment:copyField', arguments: {0: '{foundation:translate(id: \'payment:{field}\')}'})}"
+                                        class="btn btn-outline-secondary btn-sm ms-1 psbits-copy-button"
                                         data-psbits-copy-text="{value}"
                                         type="button">
-                                        <f:translate
-                                            key="LLL:EXT:frontend_templates/Resources/Private/Language/Frontend/Link/payment.xlf:copy" />
+                                        <span aria-hidden="true">
+                                            <frontendTemplates:svgIcon
+                                                height="16"
+                                                identifier="frontend-templates-copy"
+                                                width="16" />
+                                        </span>
                                     </button>
+                                    <f:render partial="Link/CopyFeedback" />
                                 </dd>
                             </f:if>
                         </f:for>

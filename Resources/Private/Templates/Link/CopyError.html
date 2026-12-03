@@ -1,0 +1,44 @@
+<html
+    data-namespace-typo3-fluid="true"
+    xmlns:foundation="http://typo3.org/ns/PSBits/Foundation/ViewHelpers">
+    <foundation:translation.registerLanguageFile
+        file="EXT:frontend_templates/Resources/Private/Language/Frontend/Link/clipboard.xlf" />
+
+    <template data-psbits-copy-error-modal-template="">
+        <div
+            class="fade modal"
+            tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-body"></div>
+                </div>
+            </div>
+        </div>
+    </template>
+    <template data-psbits-copy-error-template="">
+        <div
+            class="border mt-3 p-3 rounded"
+            data-psbits-copy-error="">
+            <h2
+                class="h5"
+                data-psbits-copy-error-title="">
+                <foundation:translate id="clipboard:copyErrorTitle" />
+            </h2>
+            <p data-psbits-copy-error-description="">
+                <foundation:translate id="clipboard:copyError" />
+            </p>
+            <textarea
+                aria-label="{foundation:translate(id: 'clipboard:manualCopy')}"
+                class="form-control mb-3"
+                data-psbits-copy-manual=""
+                readonly
+                rows="2"></textarea>
+            <button
+                class="btn btn-secondary"
+                data-psbits-copy-error-close=""
+                type="button">
+                <foundation:translate id="clipboard:close" />
+            </button>
+        </div>
+    </template>
+</html>

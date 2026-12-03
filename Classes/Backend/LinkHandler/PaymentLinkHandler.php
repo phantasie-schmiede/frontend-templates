@@ -33,7 +33,7 @@ final class PaymentLinkHandler implements LinkHandlerInterface, LinkHandlerViewP
     /** @param array<string, mixed> $linkParts */
     public function canHandleLink(array $linkParts): bool
     {
-        if (self::IDENTIFIER !== ($linkParts['url']['type'] ?? '')) {
+        if (self::IDENTIFIER !== ($linkParts['type'] ?? '')) {
             return false;
         }
 
@@ -75,7 +75,7 @@ final class PaymentLinkHandler implements LinkHandlerInterface, LinkHandlerViewP
 
     public function isUpdateSupported(): bool
     {
-        return false;
+        return true;
     }
 
     public function modifyLinkAttributes(array $fieldDefinitions): array

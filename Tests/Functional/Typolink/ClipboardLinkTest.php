@@ -11,6 +11,7 @@ declare(strict_types=1);
 
 namespace PSBits\FrontendTemplates\Tests\Functional\Typolink;
 
+use DOMDocument;
 use PHPUnit\Framework\Attributes\IgnoreDeprecations;
 use PHPUnit\Framework\Attributes\Test;
 use PSBits\FrontendTemplates\Backend\LinkHandler\ClipboardLinkHandler;
@@ -27,6 +28,7 @@ use TYPO3\CMS\Backend\View\BackendViewFactory;
 use TYPO3\CMS\Core\Cache\CacheManager;
 use TYPO3\CMS\Core\Configuration\Loader\YamlFileLoader;
 use TYPO3\CMS\Core\Configuration\Richtext;
+use TYPO3\CMS\Core\Http\NormalizedParams;
 use TYPO3\CMS\Core\LinkHandling\LinkService;
 use TYPO3\CMS\Core\Localization\LanguageServiceFactory;
 use TYPO3\CMS\Core\Package\PackageManager;
@@ -45,6 +47,7 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 use function class_exists;
 use function json_encode;
 use function substr_count;
+use function trim;
 
 #[IgnoreDeprecations]
 class ClipboardLinkTest extends FunctionalTestCase
@@ -84,8 +87,12 @@ class ClipboardLinkTest extends FunctionalTestCase
         self::assertSame($text, $link->getAttribute('data-psbits-copy-text'));
         self::assertSame('#', $link->getUrl());
         self::assertSame('button', $link->getAttribute('role'));
-        self::assertStringContainsString('Copied', $link->getAttribute('data-psbits-copy-feedback'));
+        self::assertStringContainsString('Copied', $link->getHtml());
+        self::assertStringNotContainsString('data-psbits-copy-feedback', $link->getHtml());
         self::assertStringNotContainsString('<text>', $link->getHtml());
+        self::assertStringContainsString('<button', $link->getHtml());
+        self::assertStringContainsString('aria-label="Copy to clipboard"', $link->getHtml());
+        self::assertStringNotContainsString('<a ', $link->getHtml());
         self::assertArrayHasKey('psbitsClipboardLinks', GeneralUtility::makeInstance(AssetCollector::class)->getJavaScripts());
     }
 
@@ -93,6 +100,7 @@ class ClipboardLinkTest extends FunctionalTestCase
     public function clipboardLinkSurvivesRteParagraphWrapping(): void
     {
         $request                  = FrontendRequestFactory::createFrontendRequest('tx_frontendtemplates');
+        $request                  = $request->withAttribute('normalizedParams', NormalizedParams::createFromRequest($request));
         $GLOBALS['TYPO3_REQUEST'] = $request;
         $renderer                 = GeneralUtility::makeInstance(ContentObjectRenderer::class);
         $renderer->setRequest($request);
@@ -101,9 +109,12 @@ class ClipboardLinkTest extends FunctionalTestCase
         $html = $renderer->encaps_lineSplit($link->getHtml(), ['encapsTagList' => 'p', 'nonWrappedTag' => 'P']);
 
         self::assertSame(1, substr_count($html, '<p>'));
-        self::assertStringContainsString('data-psbits-copy-feedback=', $html);
+        self::assertStringContainsString('data-psbits-copy-status=', $html);
         self::assertStringContainsString('data-psbits-copy-text="Copy me"', $html);
-        self::assertStringContainsString('>Copy</a></p>', $html);
+        $document = new DOMDocument();
+        $document->loadHTML($html);
+        self::assertSame('Copy', trim($document->getElementsByTagName('span')->item(1)->textContent));
+        self::assertStringContainsString('</button>', $html);
     }
 
     #[Test]
@@ -165,9 +176,12 @@ class ClipboardLinkTest extends FunctionalTestCase
 
         $handler = new ClipboardLinkHandler();
         $handler->initialize($this->createMock(AbstractLinkBrowserController::class), 'psbitsClipboard', []);
-        self::assertFalse($handler->canHandleLink(['url' => ['type' => 'psbitsPayment']]));
-        $url = (new CoreClipboardLinkHandler())->asString(['text' => 'Text & more']);
-        self::assertTrue($handler->canHandleLink(['url' => GeneralUtility::makeInstance(LinkService::class)->resolve($url)]));
+        self::assertFalse($handler->canHandleLink(['type' => 'psbitsPayment', 'url' => []]));
+        $url  = (new CoreClipboardLinkHandler())->asString(['text' => 'Text & more']);
+        $data = GeneralUtility::makeInstance(LinkService::class)->resolve($url);
+        $type = $data['type'];
+        unset($data['type']);
+        self::assertTrue($handler->canHandleLink(['type' => $type, 'url' => $data]));
         self::assertSame($url, $handler->formatCurrentUrl());
         $factory = new BackendViewFactory(
             GeneralUtility::makeInstance(RenderingContextFactory::class),
@@ -179,11 +193,30 @@ class ClipboardLinkTest extends FunctionalTestCase
         self::assertStringContainsString('name="text"', $html);
         self::assertStringNotContainsString('name="iban"', $html);
         self::assertStringContainsString('Text &amp; more', $html);
+        $document = new DOMDocument();
+        $document->loadHTML($html);
+        self::assertSame('Text & more', $document->getElementsByTagName('textarea')->item(0)->textContent);
+    }
+
+    #[Test]
+    public function wizardSupportsTheRteLinkStructure(): void
+    {
+        $url  = (new CoreClipboardLinkHandler())->asString(['text' => 'Text & more']);
+        $data = GeneralUtility::makeInstance(LinkService::class)->resolve($url);
+        $type = $data['type'];
+        unset($data['type']);
+        $handler = new ClipboardLinkHandler();
+
+        self::assertTrue($handler->isUpdateSupported());
+        self::assertTrue($handler->canHandleLink(['type' => $type, 'url' => $data]));
+        self::assertSame($url, $handler->formatCurrentUrl());
+        self::assertFalse($handler->canHandleLink(['type' => 'psbitsPayment', 'url' => $data]));
     }
 
     private function createLink(string $type, array $data): LinkResultInterface
     {
         $request                  = FrontendRequestFactory::createFrontendRequest('tx_frontendtemplates');
+        $request                  = $request->withAttribute('normalizedParams', NormalizedParams::createFromRequest($request));
         $GLOBALS['TYPO3_REQUEST'] = $request;
         $renderer                 = GeneralUtility::makeInstance(ContentObjectRenderer::class);
         $renderer->setRequest($request);

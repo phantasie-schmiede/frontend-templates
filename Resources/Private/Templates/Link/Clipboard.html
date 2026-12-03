@@ -1,0 +1,27 @@
+<html
+    data-namespace-typo3-fluid="true"
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:foundation="http://typo3.org/ns/PSBits/Foundation/ViewHelpers"
+    xmlns:frontendTemplates="http://typo3.org/ns/PSBits/FrontendTemplates/ViewHelpers">
+    <foundation:translation.registerLanguageFile
+        file="EXT:frontend_templates/Resources/Private/Language/Frontend/Link/clipboard.xlf" />
+
+    <span data-psbits-copy-control="">
+        <span class="user-select-all">
+            <f:format.raw>{linkText}</f:format.raw>
+        </span>
+        <button
+            aria-label="{foundation:translate(id: 'clipboard:copy')}"
+            class="btn btn-outline-secondary btn-sm ms-1 psbits-copy-button"
+            data-psbits-copy-text="{text}"
+            type="button">
+            <span aria-hidden="true">
+                <frontendTemplates:svgIcon
+                    height="16"
+                    identifier="frontend-templates-copy"
+                    width="16" />
+            </span>
+        </button>
+        <f:render partial="Link/CopyFeedback" />
+    </span>
+</html>

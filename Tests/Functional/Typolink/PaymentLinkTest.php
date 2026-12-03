@@ -21,6 +21,7 @@ use PSBits\Qa\Testing\Fixtures\FrontendRequestFactory;
 use TYPO3\CMS\Backend\Controller\AbstractLinkBrowserController;
 use TYPO3\CMS\Backend\Utility\BackendUtility;
 use TYPO3\CMS\Backend\View\BackendViewFactory;
+use TYPO3\CMS\Core\Http\NormalizedParams;
 use TYPO3\CMS\Core\LinkHandling\LinkService;
 use TYPO3\CMS\Core\Package\PackageManager;
 use TYPO3\CMS\Core\Page\AssetCollector;
@@ -55,6 +56,7 @@ class PaymentLinkTest extends FunctionalTestCase
     {
         self::assertSame(PaymentLinkBuilder::class, $GLOBALS['TYPO3_CONF_VARS']['FE']['typolinkBuilder']['psbitsPayment']);
         $request                  = FrontendRequestFactory::createFrontendRequest('tx_frontendtemplates');
+        $request                  = $request->withAttribute('normalizedParams', NormalizedParams::createFromRequest($request));
         $GLOBALS['TYPO3_REQUEST'] = $request;
         $renderer                 = GeneralUtility::makeInstance(ContentObjectRenderer::class);
         $renderer->setRequest($request);
@@ -73,7 +75,8 @@ class PaymentLinkTest extends FunctionalTestCase
         self::assertStringContainsString('data-psbits-copy-text="12.50"', $dialog);
         self::assertStringContainsString('DE89 3704 0044 0532 0130 00', $dialog);
         self::assertStringContainsString('data-psbits-copy-text="DE89370400440532013000"', $dialog);
-        self::assertStringContainsString('data-psbits-copy-manual=', $link->getAttribute('data-psbits-copy-feedback'));
+        self::assertStringContainsString('data-psbits-copy-status=', $dialog);
+        self::assertStringNotContainsString('data-psbits-copy-feedback', $dialog);
         self::assertStringNotContainsString('bank://', $dialog);
         self::assertArrayHasKey('psbitsPaymentLinks', GeneralUtility::makeInstance(AssetCollector::class)->getJavaScripts());
 
@@ -87,6 +90,7 @@ class PaymentLinkTest extends FunctionalTestCase
     public function paymentLinkSurvivesRteParagraphWrapping(): void
     {
         $request                  = FrontendRequestFactory::createFrontendRequest('tx_frontendtemplates');
+        $request                  = $request->withAttribute('normalizedParams', NormalizedParams::createFromRequest($request));
         $GLOBALS['TYPO3_REQUEST'] = $request;
         $renderer                 = GeneralUtility::makeInstance(ContentObjectRenderer::class);
         $renderer->setRequest($request);
@@ -98,7 +102,7 @@ class PaymentLinkTest extends FunctionalTestCase
         $html = $renderer->encaps_lineSplit($link->getHtml(), ['encapsTagList' => 'p', 'nonWrappedTag' => 'P']);
 
         self::assertSame(1, substr_count($html, '<p>'));
-        self::assertStringContainsString('data-psbits-copy-feedback=', $html);
+        self::assertStringContainsString('data-psbits-copy-status=', $html);
         self::assertStringContainsString('data-psbits-payment-dialog=', $html);
         self::assertStringContainsString('>Payment</a></p>', $html);
     }
@@ -112,9 +116,12 @@ class PaymentLinkTest extends FunctionalTestCase
         $GLOBALS['TYPO3_REQUEST'] = $request;
         $handler                  = new PaymentLinkHandler();
         $handler->initialize($this->createMock(AbstractLinkBrowserController::class), 'psbitsPayment', []);
-        self::assertFalse($handler->canHandleLink(['url' => ['type' => 'psbitsClipboard']]));
-        $url = (new CorePaymentLinkHandler())->asString(['iban' => 'DE89370400440532013000', 'recipient' => 'Parish']);
-        self::assertTrue($handler->canHandleLink(['url' => GeneralUtility::makeInstance(LinkService::class)->resolve($url)]));
+        self::assertFalse($handler->canHandleLink(['type' => 'psbitsClipboard', 'url' => []]));
+        $url  = (new CorePaymentLinkHandler())->asString(['iban' => 'DE89370400440532013000', 'recipient' => 'Parish']);
+        $data = GeneralUtility::makeInstance(LinkService::class)->resolve($url);
+        $type = $data['type'];
+        unset($data['type']);
+        self::assertTrue($handler->canHandleLink(['type' => $type, 'url' => $data]));
         self::assertSame($url, $handler->formatCurrentUrl());
         $factory = new BackendViewFactory(
             GeneralUtility::makeInstance(RenderingContextFactory::class),
@@ -126,5 +133,26 @@ class PaymentLinkTest extends FunctionalTestCase
         self::assertStringContainsString('name="iban"', $html);
         self::assertStringContainsString('value="DE89370400440532013000"', $html);
         self::assertStringNotContainsString('name="text"', $html);
+    }
+
+    #[Test]
+    public function wizardSupportsTheRteLinkStructure(): void
+    {
+        $url = (new CorePaymentLinkHandler())->asString([
+            'amount'    => '',
+            'bic'       => '',
+            'iban'      => 'DE89370400440532013000',
+            'recipient' => 'Kirche',
+            'reference' => '',
+        ]);
+        $data = GeneralUtility::makeInstance(LinkService::class)->resolve($url);
+        $type = $data['type'];
+        unset($data['type']);
+        $handler = new PaymentLinkHandler();
+
+        self::assertTrue($handler->isUpdateSupported());
+        self::assertTrue($handler->canHandleLink(['type' => $type, 'url' => $data]));
+        self::assertSame($url, $handler->formatCurrentUrl());
+        self::assertFalse($handler->canHandleLink(['type' => 'psbitsClipboard', 'url' => $data]));
     }
 }
